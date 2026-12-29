@@ -1,16 +1,104 @@
 // The "Learn by heart" pages: short facts that simply have to be memorised, each with a self-test.
-// Format of a page: "# Group title | heading 1 | heading 2 ..." starts a list. Each line after it is one fact, with columns split by " | ".
-//   The first column is the question. Every other column is hidden when testing. "> text" is a sentence shown under the title.
-//   "* " in front of a fact marks it as Paper 2 only, as does "*" before a group title. {#c33} draws a patch of that colour. "@name" draws apparatus.
-// Saved scores use the page id and the text of the first column, so keep the ids.
-const FACTS=[];
+// fact() makes one group of pages, such as Ions. Inside it, every "# Title" starts a page of its own, so each page holds one list.
+//   "# + Title" adds a second list to the page above instead. Use it only when both lists are about the same thing.
+// "# Title | heading 1 | heading 2 ..." then one fact per line, with columns split by " | ". The first column is the question and the rest is hidden when testing.
+//   "# Title | order" makes a numbered list to learn in order. Its lines are "Name", or "- Name | note" for something that marks a place but is not numbered.
+//   "> text" is a sentence under the title. "* " in front of a fact marks it as Paper 2 only, as does "*" before a title. {#c33} draws a patch of that colour. "@name" draws apparatus.
+// Saved scores use the group id, the page title and the first column. After renaming a page write "# New title ~ Old title", so cards marked as missed are kept.
+const FACTS=[], FPAGES=[];
 const fact=(id,name,why,lead,src,o={})=>{
- const groups=src.trim().split(/^# /m).filter(x=>x.trim()).map(g=>{ const L=g.trim().split('\n').map(x=>x.trim()).filter(Boolean); let p2=false, [t,...heads]=L[0].split(' | '); if(t[0]==='*'){ p2=true; t=t.slice(1).trim(); }
-  const rows=L.slice(1).filter(x=>x[0]!=='>').map(x=>{ const two=x.startsWith('* '); const c=(two?x.slice(2):x).split(' | '); if(c.length!==heads.length) throw Error(id+': '+x); return {two:two||p2,c}; });
-  return {t,p2,heads,rows,say:L.filter(x=>x[0]==='>').map(x=>x.slice(2))}; });
- FACTS.push({id,name,why,lead,groups,...o}); };
+ const x={id,name,why,lead,groups:[],pages:[],...o};
+ for(const part of src.trim().split(/^# /m).filter(p=>p.trim())){ const L=part.trim().split('\n').map(l=>l.trim()).filter(Boolean); let [t,...heads]=L[0].split(' | '); const add=t.startsWith('+ '); if(add) t=t.slice(2); const p2=t[0]==='*'; if(p2) t=t.slice(1).trim(); const [title,was]=t.split(' ~ '), lines=L.slice(1).filter(l=>l[0]!=='>');
+  const g={t:title,was:was||title,p2,heads,say:L.filter(l=>l[0]==='>').map(l=>l.slice(2))};
+  if(heads[0]==='order'){ g.order=lines.map(l=>{ const [n,note]=l.replace(/^- /,'').split(' | '); return {n,note,mark:l.startsWith('- ')}; }); g.heads=['What comes just below this?','Answer']; const o=g.order; g.rows=o.slice(1).map((y,i)=>({two:p2,c:[o[i].n,y.n]})); }
+  else g.rows=lines.map(l=>{ const two=l.startsWith('* '), c=(two?l.slice(2):l).split(' | '); if(c.length!==heads.length) throw Error(id+': '+l); return {two:two||p2,c}; });
+  x.groups.push(g); if(add) x.pages.at(-1).groups.push(g); else { const y={id:id+'-'+title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),name:title,set:x,groups:[g],flip:o.flip}; x.pages.push(y); FPAGES.push(y); } }
+ FACTS.push(x); };
 
-fact('ions','Ions','Charges and formulae','You need these charges to write almost any formula. The exam does not give them to you.',`
+fact('lists','Key lists','Reactivity series, solubility, trends','Short lists and rules that other answers depend on.',`
+# Reactivity series | order
+> Most reactive at the top. A metal pushes any metal below it out of its compounds.
+> To remember the order: **P**lease **S**end **L**ions, **C**ats, **M**onkeys **A**nd **C**ute **Z**ebras **I**nto **H**ot **C**ountries **S**igned **G**ordon.
+Potassium
+Sodium
+Lithium
+Calcium
+Magnesium
+Aluminium
+- Carbon | Not a metal. Metals below it can be extracted by heating their oxides with carbon.
+Zinc
+Iron
+- Hydrogen | Not a metal. Metals below it do not react with dilute acids.
+Copper
+Silver
+Gold
+# Solubility rules ~ Which salts dissolve? | Compounds | Rule
+> These tell you which salts dissolve in water, and so which method makes them.
+Sodium, potassium and ammonium compounds | All soluble
+Nitrates | All soluble
+Chlorides | Soluble, except **silver** and **lead(II)**
+Sulfates | Soluble, except **barium, calcium** and **lead(II)**
+Carbonates | Insoluble, except sodium, potassium and ammonium
+Hydroxides | Insoluble, except sodium and potassium. Calcium is slightly soluble
+# Group 1 trends | Going down Group 1 | What happens
+> Group 1 is the alkali metals: lithium, sodium, potassium and the metals below them.
+Reactivity | Increases
+Why the reactivity changes | The outer electron is further from the nucleus, so it is attracted less strongly and **lost more easily**
+Melting point | Decreases
+# Group 7 trends | Going down Group 7 | What happens
+> Group 7 is the halogens: fluorine, chlorine, bromine and iodine.
+Reactivity | Decreases
+Why the reactivity changes | The outer shell is further from the nucleus, so an extra electron is attracted less strongly and **gained less easily**
+Boiling point | Increases
+Colour | Gets darker
+# Inside an atom | Particle | Relative mass | Relative charge
+> Relative means compared with a proton.
+Proton | 1 | +1
+Neutron | 1 | 0
+Electron | 1/2000 (or 0.0005) | −1
+# Changes of state | Change | Name
+> Melting, boiling and evaporation take in energy. Condensing and freezing give it out.
+Solid to liquid | Melting
+Liquid to gas | Boiling or evaporation
+Gas to liquid | Condensing
+Liquid to solid | Freezing
+Solid to gas | Sublimation
+# Gases in dry air ~ Dry air | Gas | Percentage
+> These are percentages by volume.
+Nitrogen | 78%
+Oxygen | 21%
+Argon | 0.9%
+Carbon dioxide | 0.04%
+# Crude oil fractions | Fraction | Use
+> In order from the top of the fractionating column to the bottom.
+Refinery gases | Bottled gas for heating and cooking
+Gasoline | Fuel for cars (petrol)
+Kerosene | Fuel for aircraft
+Diesel | Fuel for lorries, buses and some cars
+Fuel oil | Fuel for ships, and for heating
+Bitumen | Surfacing roads and roofs
+# + Going down the column | What changes | How
+Length of the carbon chains | Gets longer
+Boiling point | Increases
+Viscosity | Gets thicker (more viscous)
+Colour | Gets darker
+# *Moving an equilibrium | Change | The equilibrium moves
+> The equilibrium always moves to oppose the change you make.
+Increase temperature | In the endothermic direction
+Decrease temperature | In the exothermic direction
+Increase pressure | To the side with fewer moles of gas
+Decrease pressure | To the side with more moles of gas
+Add a catalyst | It does not move
+# *Uses of metals | Metal | Use | Because it
+> Link every use to a property. The use alone does not score both marks.
+Aluminium | Aircraft | Has a low density and resists corrosion
+Copper | Electrical wiring | Is a very good conductor of electricity
+Mild steel | Car bodies and bridges | Is strong but still malleable
+High-carbon steel | Cutting tools | Is very hard
+Stainless steel | Cutlery and sinks | Resists corrosion
+`);
+
+fact('ions','Ions','Charges and names','You need these charges to write almost any formula. The exam does not give them to you.',`
 # Charges you can work out | Group | Charge | Example
 > For these, the group number tells you the charge.
 Group 1 | 1+ | Na^+
@@ -35,7 +123,7 @@ Nitrate | NO_3^-
 Carbonate | CO_3^2-
 Sulfate | SO_4^2-
 * Ethanoate | CH_3COO^-
-# Names that end in -ide | Name | Ion
+# Ions that end in -ide ~ Names that end in -ide | Name | Ion
 > These are single atoms that have gained electrons.
 Fluoride | F^-
 Chloride | Cl^-
@@ -44,7 +132,7 @@ Iodide | I^-
 Oxide | O^2-
 Sulfide | S^2-
 Nitride | N^3-
-# Put them together | Compound | Formula
+# Formulae of ionic compounds ~ Put them together | Compound | Formula
 > The charges must add up to zero. Use brackets for more than one of an ion such as NO_3^- or OH^-.
 Silver nitrate | AgNO_3
 Zinc chloride | ZnCl_2
@@ -60,7 +148,7 @@ Ammonium carbonate | (NH_4)_2CO_3
 Aluminium sulfate | Al_2(SO_4)_3
 `,{flip:true});
 
-fact('formulae','Chemical formulae','Common substances and families','Substances that questions name without giving the formula.',`
+fact('formulae','Formulae','Elements, acids, gases, organic','Substances that questions name without giving the formula.',`
 # Elements that come in pairs | Element | Formula
 > All seven of these exist as molecules of two atoms.
 Hydrogen | H_2
@@ -118,8 +206,8 @@ Alkenes | C=C
 6 carbons | hex-
 `,{flip:true});
 
-fact('equipment','Equipment','What it looks like and what it is for','Know each piece by sight, what it is for, and why you would choose it.',`
-# Measuring | Drawing | Name | What it is for
+fact('equipment','Equipment','Drawings, uses, staying safe','Know each piece by sight, what it is for, and why you would choose it.',`
+# Measuring equipment ~ Measuring | Drawing | Name | What it is for
 @cylinder | Measuring cylinder | Measuring a volume of liquid when it does not have to be exact
 @pipette | Pipette (with a safety filler) | Measuring one fixed volume very accurately, such as 25.0 cm³
 @burette | Burette | Adding a liquid a little at a time and measuring exactly how much you added
@@ -127,19 +215,19 @@ fact('equipment','Equipment','What it looks like and what it is for','Know each 
 @balance | Balance | Measuring mass
 @thermometer | Thermometer | Measuring temperature
 @stopwatch | Stopwatch | Measuring time
-# Holding and mixing | Drawing | Name | What it is for
+# Holding and mixing equipment ~ Holding and mixing | Drawing | Name | What it is for
 @tube | Test tube, or boiling tube if it is wider | Small-scale reactions and tests
 @beaker | Beaker | Holding and mixing liquids. The marks on the side are only approximate
 @flask | Conical flask | Reactions you need to swirl without spilling, such as titrations
 @dropper | Dropping pipette | Adding a few drops of a liquid
 @delivery | Delivery tube and bung | Carrying a gas from one container to another
-# Heating | Drawing | Name | What it is for
+# Heating equipment ~ Heating | Drawing | Name | What it is for
 @bunsen | Bunsen burner | Heating with a flame
 @tripod | Tripod and gauze | Holding a container above a Bunsen burner
 @basin | Evaporating basin | Heating a solution to evaporate the water
 @crucible | Crucible and lid | Heating a solid very strongly
 @bath | Water bath | Heating gently and evenly, with no flame near flammable liquids
-# Separating | Drawing | Name | What it is for
+# Separating equipment ~ Separating | Drawing | Name | What it is for
 @funnel | Filter funnel and filter paper | Separating an insoluble solid from a liquid
 @condenser | Condenser | Cooling a vapour so that it turns back into a liquid
 @column | Fractionating column | Separating liquids with different boiling points
@@ -148,12 +236,12 @@ fact('equipment','Equipment','What it looks like and what it is for','Know each 
 @cup | Polystyrene cup with a lid | Holding a reaction while you measure its temperature. It reduces heat loss
 @can | Copper can | Holding the water heated by a burning fuel. Copper conducts heat well
 @spirit | Spirit burner | Burning a liquid fuel, such as ethanol. You weigh it before and after
-# Tests and titrations | Drawing | Name | What it is for
+# Tests and titrations equipment ~ Tests and titrations | Drawing | Name | What it is for
 @splint | Wooden splint | Testing for hydrogen (lit) or oxygen (glowing)
 @wire | Platinum or nichrome wire | Holding a sample in a flame test
 @tile | White tile | Making the colour change in a titration easy to see
 * @electrodes | Graphite electrodes | Passing electricity through a liquid. They conduct and are inert
-# Which would you choose? | The job | Choose | Why
+# Choosing equipment ~ Which would you choose? | The job | Choose | Why
 Measure exactly 25.0 cm³ of alkali | Pipette | It is more accurate than a measuring cylinder
 Find how much acid neutralises an alkali | Burette | It adds any volume you want and measures it accurately
 Measure the volume of gas every 10 seconds | Gas syringe | You can read the volume while the gas is being made
@@ -169,8 +257,8 @@ Flammable liquids, such as ethanol | Keep away from flames and use a water bath
 Toxic solids, such as lead compounds | Wear gloves and wash your hands afterwards
 `);
 
-fact('tests','Chemical tests','Gases, flames and ions','Learn the test as well as the result. A result with no test usually scores nothing.',`
-# Gases | Gas | Test | Result
+fact('tests','Chemical tests','Gases, flames, ions, water','Learn the test as well as the result. A result with no test usually scores nothing.',`
+# Tests for gases ~ Gases | Gas | Test | Result
 Hydrogen | **Lit** splint | Squeaky pop
 Oxygen | **Glowing** splint | Relights
 Carbon dioxide | Bubble it through limewater | Turns cloudy (milky)
@@ -182,26 +270,27 @@ Sodium, Na^+ | {#f4c400} Yellow
 Potassium, K^+ | {#b48ad8} Lilac
 Calcium, Ca^2+ | {#e2552b} Orange-red
 Copper(II), Cu^2+ | {#1ba39a} Blue-green
-# Positive ions | Ion | Add this | Result
+# Tests for positive ions ~ Positive ions | Ion | Add this | Result
 Copper(II), Cu^2+ | Sodium hydroxide solution | {#4a8fd6} Blue precipitate
 Iron(II), Fe^2+ | Sodium hydroxide solution | {#5c8f68} Green precipitate
 Iron(III), Fe^3+ | Sodium hydroxide solution | {#a5562a} Brown precipitate
 Ammonium, NH_4^+ | Sodium hydroxide solution, then **warm** it | The gas turns damp red litmus paper blue
-# Negative ions | Ion | Add this | Result
+# Tests for negative ions ~ Negative ions | Ion | Add this | Result
 Chloride, Cl^- | Dilute **nitric** acid, then **silver nitrate** solution | {#ffffff} White precipitate
 Bromide, Br^- | Dilute **nitric** acid, then **silver nitrate** solution | {#f3e7bf} Cream precipitate
 Iodide, I^- | Dilute **nitric** acid, then **silver nitrate** solution | {#efd23a} Yellow precipitate
 Sulfate, SO_4^2- | Dilute **hydrochloric** acid, then **barium chloride** solution | {#ffffff} White precipitate
 Carbonate, CO_3^2- | Dilute hydrochloric acid | Fizzes, and the gas turns limewater cloudy
-# Other tests | What you are testing for | Test | Result
+# Tests for water ~ Other tests | What you are testing for | Test | Result
 Water is present | Add anhydrous copper(II) sulfate | White to blue
 Water is pure | Heat it and measure the boiling point | Boils at exactly 100 °C
+# Telling alkenes from alkanes ~ Other tests | What you are testing for | Test | Result
 An alkene (a C=C bond) | Shake with bromine water | Orange to colourless
 An alkane | Shake with bromine water | No change: stays orange
 `);
 
-fact('colours','Colours','Indicators, substances and changes','For a colour change, always give both colours: before and after.',`
-# Indicators | Indicator | In acid | In alkali
+fact('colours','Colours','Indicators, halogens, copper','For a colour change, always give both colours: before and after.',`
+# Indicator colours ~ Indicators | Indicator | In acid | In alkali
 Litmus | {#d8262c} Red | {#3f6fd0} Blue
 Phenolphthalein | Colourless | {#e85fa8} Pink
 Methyl orange | {#d8262c} Red | {#f4c400} Yellow
@@ -211,17 +300,17 @@ Methyl orange | {#d8262c} Red | {#f4c400} Yellow
 7 | {#4a9a4a} Green | Neutral
 8 to 10 | {#2f7fb8} Blue-green to blue | Weakly alkaline
 11 to 14 | {#6a3fa0} Purple | Strongly alkaline
-# Halogens | Halogen | At room temperature | In water
+# Colours of the halogens ~ Halogens | Halogen | At room temperature | In water
 Chlorine | {#cfe08a} Pale green gas | Very pale green, almost colourless
 Bromine | {#9c3a1c} Red-brown liquid | {#ee8a2a} Orange
 Iodine | {#4a4a52} Dark grey solid (purple vapour) | {#8a4b22} Brown
-# Copper and its compounds | Substance | Colour
+# Colours of copper compounds ~ Copper and its compounds | Substance | Colour
 Copper | {#c47a5a} Pink-brown
 Copper(II) oxide | {#1c1c1c} Black
 Copper(II) carbonate | {#5aa57c} Green
 Copper(II) sulfate, hydrated or in solution | {#2f7fd0} Blue
 Copper(II) sulfate, anhydrous | {#ffffff} White
-# What burning looks like | Burning in oxygen or air | What you see
+# Flames when things burn ~ What burning looks like | Burning in oxygen or air | What you see
 Magnesium | {#ffffff} Bright white flame, then a white powder
 Sulfur | {#3f6fd0} Blue flame
 Hydrogen | Pale blue flame, or a squeaky pop
@@ -250,49 +339,54 @@ Atomic number | The number of **protons** in an atom
 Mass number | The number of **protons and neutrons** in an atom
 Isotopes | Atoms with the **same number of protons** but **different numbers of neutrons**
 Relative atomic mass, A_{r} | The **average mass** of an atom of an element, compared with **1/12 of the mass of a carbon-12 atom**
-# Solutions and formulae | Word | Meaning
+# Solutions and diffusion ~ Solutions and formulae | Word | Meaning
 Solute | The substance that **dissolves**
 Solvent | The **liquid** the solute dissolves in
 Solution | The **mixture** formed when a solute dissolves in a solvent
 Saturated solution | A solution in which **no more solute can dissolve** at that temperature
 * Solubility | The mass of solute, in **grams**, that dissolves in **100 g of solvent** at a given temperature
 Diffusion | The **random movement** of particles that spreads them from where there are many to where there are few
+# Moles and formulae ~ Solutions and formulae | Word | Meaning
 Mole | The unit for **amount of substance**
 Empirical formula | The **simplest whole number ratio** of the atoms of each element in a compound
 Molecular formula | The **actual number** of atoms of each element in a molecule
-# Bonding | Word | Meaning
+# Types of bond ~ Bonding | Word | Meaning
 Ionic bond | The **electrostatic attraction** between **oppositely charged ions**
 Covalent bond | The **electrostatic attraction** between a **shared pair of electrons** and the **nuclei** of the two atoms
 * Metallic bond | The **electrostatic attraction** between **positive metal ions** and **delocalised electrons**
-# Acids, metals and redox | Word | Meaning
+# Acids and bases ~ Acids, metals and redox | Word | Meaning
 Acid | A **proton donor**
 Base | A **proton acceptor**
 Alkali | A base that is **soluble in water**
+# Oxidation and reduction ~ Acids, metals and redox | Word | Meaning
 Oxidation | **Gain of oxygen**, or **loss of electrons**
 Reduction | **Loss of oxygen**, or **gain of electrons**
 Redox | Oxidation and reduction happening in the **same reaction**
 Oxidising agent | A substance that oxidises something else and is itself **reduced**
 Reducing agent | A substance that reduces something else and is itself **oxidised**
 Rusting | The corrosion of **iron or steel** by **oxygen and water**
-* Ore | A rock containing **enough metal**, usually as a compound, to be **worth extracting**
-* Alloy | A **mixture** of a metal with one or more other elements
-* Electrolysis | **Breaking down** an ionic compound, molten or in solution, by passing an **electric current** through it
-* Anion | A **negative** ion
-* Cation | A **positive** ion
-# Energy, rates and equilibrium | Word | Meaning
+# *Metals and electrolysis ~ Acids, metals and redox | Word | Meaning
+Ore | A rock containing **enough metal**, usually as a compound, to be **worth extracting**
+Alloy | A **mixture** of a metal with one or more other elements
+Electrolysis | **Breaking down** an ionic compound, molten or in solution, by passing an **electric current** through it
+Anion | A **negative** ion
+Cation | A **positive** ion
+# Energy changes ~ Energy, rates and equilibrium | Word | Meaning
 Exothermic | **Gives out heat energy** to the surroundings, so ΔH is negative
 Endothermic | **Takes in heat energy** from the surroundings, so ΔH is positive
+# Rates and equilibrium ~ Energy, rates and equilibrium | Word | Meaning
 Activation energy | The **minimum energy** particles need to react when they collide
 Catalyst | A substance that **increases the rate** of a reaction and is **chemically unchanged** at the end
 How a catalyst works | It provides an **alternative pathway** with a **lower activation energy**
 * Dynamic equilibrium | The **forward and backward reactions happen at the same rate**, and the **concentrations stay constant**
-# Organic chemistry | Word | Meaning
+# Organic families ~ Organic chemistry | Word | Meaning
 Hydrocarbon | A compound containing **hydrogen and carbon only**
 Homologous series | A family with the same **general formula** and **functional group**, and **similar chemical properties**. Each member differs from the next by **CH_2**
 Functional group | The atom or group of atoms that gives a compound its **typical reactions**
 Isomers | Compounds with the **same molecular formula** but **different structural formulae**
 Saturated | All the carbon-carbon bonds are **single** bonds
 Unsaturated | Contains a carbon-carbon **double bond**, C=C
+# Fuels and polymers ~ Organic chemistry | Word | Meaning
 Fuel | A substance that **releases heat energy when it is burned**
 Cracking | Breaking **long-chain alkanes** into **shorter alkanes and alkenes**
 Monomer | A **small molecule** that joins with many others to make a polymer
@@ -301,33 +395,37 @@ Addition polymer | A **long chain** made when many monomers join and **nothing e
 Biodegradable | Can be **broken down by microbes**
 `,{flip:true});
 
-fact('calculations','Calculations','Every formula you need','Learn each one with its units. Most lost marks come from the last column.',`
-# Moles | To find | Formula | Watch out for
+fact('calculations','Calculations','Moles, energy, rates, units','Learn each one with its units. Most lost marks come from the last column.',`
+# Moles and masses ~ Moles | To find | Formula | Watch out for
 Moles from mass | moles = mass ÷ M_{r} | Mass in **grams**
 Mass from moles | mass = moles × M_{r} | Use the ratio in the equation first
 Percentage yield | actual yield ÷ theoretical yield × 100 | The theoretical yield comes from the equation
 Percentage by mass of an element | (A_{r} × number of atoms) ÷ M_{r} × 100 | Multiply everything inside brackets
-* Moles in a solution | moles = concentration × volume | Volume in **dm³**
-* Concentration in mol/dm³ | moles ÷ volume | Volume in **dm³**
-* Concentration in g/dm³ | concentration in mol/dm³ × M_{r} | Check which unit is asked for
-* Volume of a gas | moles × 24 dm³, or moles × 24 000 cm³ | Only at room temperature and pressure
-# Atoms and mixtures | To find | Formula | Watch out for
+# *Solutions and gas volumes ~ Moles | To find | Formula | Watch out for
+Moles in a solution | moles = concentration × volume | Volume in **dm³**
+Concentration in mol/dm³ | moles ÷ volume | Volume in **dm³**
+Concentration in g/dm³ | concentration in mol/dm³ × M_{r} | Check which unit is asked for
+Volume of a gas | moles × 24 dm³, or moles × 24 000 cm³ | Only at room temperature and pressure
+# Atoms and isotopes ~ Atoms and mixtures | To find | Formula | Watch out for
 Number of neutrons | mass number − atomic number | Isotopes have different answers
 Relative atomic mass | total of (mass number × abundance) ÷ total abundance | Round only at the end
+# Mixtures and air ~ Atoms and mixtures | To find | Formula | Watch out for
 Rf value | distance moved by spot ÷ distance moved by solvent | Measure both from the **baseline**
 * Solubility | mass of solute ÷ mass of solvent × 100 | Use the mass of **water**, not of solution
 Percentage of oxygen in air | decrease in volume ÷ starting volume × 100 | Let hot gas **cool** before you measure
-# Energy and rates | To find | Formula | Watch out for
+# Energy calculations ~ Energy and rates | To find | Formula | Watch out for
 Heat energy change | Q = m × c × ΔT | m is the mass of **water or solution**, and Q is in joules
 Molar enthalpy change, ΔH | Q in kJ ÷ moles | Put in the **sign**: − if the temperature rises
 * ΔH from bond energies | bonds broken − bonds made | Count every bond in every molecule
+# Rate of reaction ~ Energy and rates | To find | Formula | Watch out for
 Rate of reaction | amount of product made ÷ time | Give the unit, such as cm³/s
+Rate at one moment, from a graph | gradient of the tangent to the curve | Draw a long tangent, so the readings are easier
 # Finding an empirical formula | Step | What you do
 First | Write down the mass or percentage of each element
 Second | Divide each one by its A_{r}
 Third | Divide all the answers by the smallest
 Fourth | If needed, multiply up to whole numbers: 1 : 1.5 becomes 2 : 3
-# Numbers and conversions | Question | Answer
+# Conversions and constants ~ Numbers and conversions | Question | Answer
 cm³ to dm³ | Divide by 1000
 Joules to kilojoules | Divide by 1000
 Tonnes to grams | Multiply by 1 000 000
@@ -336,13 +434,14 @@ c for water, in Q = mcΔT | 4.2 J/g/°C
 * Volume of 1 mole of any gas at room temperature and pressure | 24 dm³ (24 000 cm³)
 `);
 
-fact('reactions','Reactions','Patterns, equations and conditions','Learn the patterns first. They let you write equations you have never seen.',`
-# Patterns | Reactants | Products
+fact('reactions','Reactions','Patterns, equations, conditions','Learn the patterns first. They let you write equations you have never seen.',`
+# Reactions of acids ~ Patterns | Reactants | Products
 Acid + metal | salt + hydrogen
 Acid + metal oxide | salt + water
 Acid + metal hydroxide | salt + water
 Acid + metal carbonate | salt + water + carbon dioxide
 Acid + ammonia | ammonium salt
+# Other reaction patterns ~ Patterns | Reactants | Products
 Group 1 metal + water | metal hydroxide + hydrogen
 Metal carbonate, heated | metal oxide + carbon dioxide
 Hydrocarbon + plenty of oxygen | carbon dioxide + water
@@ -354,19 +453,22 @@ Hydrochloric acid | Chlorides
 Sulfuric acid | Sulfates
 Nitric acid | Nitrates
 * Ethanoic acid | Ethanoates
-# Equations worth knowing | Reaction | Equation
+# Equations for metals and acids ~ Equations worth knowing | Reaction | Equation
 Sodium and water | 2Na + 2H_2O → 2NaOH + H_2
+Marble chips and hydrochloric acid | CaCO_3 + 2HCl → CaCl_2 + H_2O + CO_2
+Copper(II) oxide and sulfuric acid | CuO + H_2SO_4 → CuSO_4 + H_2O
+Heating copper(II) carbonate | CuCO_3 → CuO + CO_2
+Chlorine and potassium bromide | Cl_2 + 2KBr → 2KCl + Br_2
+# Equations for burning and gases ~ Equations worth knowing | Reaction | Equation
 Magnesium burning | 2Mg + O_2 → 2MgO
 Hydrogen burning | 2H_2 + O_2 → 2H_2O
 Sulfur burning | S + O_2 → SO_2
-Heating copper(II) carbonate | CuCO_3 → CuO + CO_2
-Marble chips and hydrochloric acid | CaCO_3 + 2HCl → CaCl_2 + H_2O + CO_2
-Copper(II) oxide and sulfuric acid | CuO + H_2SO_4 → CuSO_4 + H_2O
-Breaking down hydrogen peroxide | 2H_2O_2 → 2H_2O + O_2
-Chlorine and potassium bromide | Cl_2 + 2KBr → 2KCl + Br_2
 Nitrogen and oxygen in a car engine | N_2 + O_2 → 2NO
+Breaking down hydrogen peroxide | 2H_2O_2 → 2H_2O + O_2
+# Reversible equations ~ Equations worth knowing | Reaction | Equation
 Heating ammonium chloride | NH_4Cl ⇌ NH_3 + HCl
 Dehydrating copper(II) sulfate | CuSO_4·5H_2O ⇌ CuSO_4 + 5H_2O
+# Organic equations ~ Equations worth knowing | Reaction | Equation
 Methane and bromine | CH_4 + Br_2 → CH_3Br + HBr
 Ethene and bromine | C_2H_4 + Br_2 → C_2H_4Br_2
 * Ethene and steam | C_2H_4 + H_2O → C_2H_5OH
@@ -396,63 +498,6 @@ Breaking down hydrogen peroxide quickly | Manganese(IV) oxide catalyst
 * Ethanol by fermentation | About 30 °C, yeast, no air
 * Ethanol to ethanoic acid | Heat with potassium dichromate(VI) and dilute sulfuric acid
 * Making an ester | Warm with concentrated sulfuric acid as the catalyst
-`);
-
-fact('lists','Orders, rules and numbers','Reactivity, solubility and trends','Short lists and rules that other answers depend on.',`
-# The reactivity series | Question | Answer
-Give the order, most reactive first | Potassium, sodium, lithium, calcium, magnesium, aluminium, zinc, iron, copper, silver, gold
-Where does carbon fit? | Between aluminium and zinc
-Where does hydrogen fit? | Between iron and copper
-Which metals do not react with dilute acids? | Copper, silver and gold
-# Which salts dissolve? | Compounds | Rule
-Sodium, potassium and ammonium compounds | All soluble
-Nitrates | All soluble
-Chlorides | Soluble, except **silver** and **lead(II)**
-Sulfates | Soluble, except **barium, calcium** and **lead(II)**
-Carbonates | Insoluble, except sodium, potassium and ammonium
-Hydroxides | Insoluble, except sodium and potassium. Calcium is slightly soluble
-# Inside an atom | Particle | Relative mass | Relative charge
-Proton | 1 | +1
-Neutron | 1 | 0
-Electron | 1/2000 (or 0.0005) | −1
-# Dry air | Gas | Percentage
-Nitrogen | 78%
-Oxygen | 21%
-Argon | 0.9%
-Carbon dioxide | 0.04%
-# Crude oil fractions | Fraction | Use
-> In order from the top of the column to the bottom.
-Refinery gases | Bottled gas for heating and cooking
-Gasoline | Fuel for cars (petrol)
-Kerosene | Fuel for aircraft
-Diesel | Fuel for lorries, buses and some cars
-Fuel oil | Fuel for ships, and for heating
-Bitumen | Surfacing roads and roofs
-# Trends | Going… | What happens
-Down Group 1: reactivity | Increases
-Down Group 1: melting point | Decreases
-Down Group 7: reactivity | Decreases
-Down Group 7: boiling point and colour | Boiling point increases, colour gets darker
-Down the fractionating column: chain length and boiling point | Both increase
-Down the fractionating column: viscosity and colour | Thicker (more viscous) and darker
-# Changes of state | Change | Name
-Solid to liquid | Melting
-Liquid to gas | Boiling or evaporation
-Gas to liquid | Condensing
-Liquid to solid | Freezing
-Solid to gas | Sublimation
-# *Moving an equilibrium | Change | The equilibrium moves
-Increase temperature | In the endothermic direction
-Decrease temperature | In the exothermic direction
-Increase pressure | To the side with fewer moles of gas
-Decrease pressure | To the side with more moles of gas
-Add a catalyst | It does not move
-# *Uses of metals | Metal | Use | Because it
-Aluminium | Aircraft | Has a low density and resists corrosion
-Copper | Electrical wiring | Is a very good conductor of electricity
-Mild steel | Car bodies and bridges | Is strong but still malleable
-High-carbon steel | Cutting tools | Is very hard
-Stainless steel | Cutlery and sinks | Resists corrosion
 `);
 
 // Apparatus drawings, 120 by 110. liq = liquid, ln = outline, rod = dark solid.
