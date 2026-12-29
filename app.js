@@ -16,29 +16,43 @@ let cells=[];
 const status=s=>{ const d=data[s.id]||{}; if(d.quiz!=null) return `Quiz best: ${d.quiz}%`; if(d.recap||d.learn) return 'Read, not tested'; return 'Ready to start'; };
 const tag=p=>[p[0].endsWith('C')?'Paper 2 only':'',p[2]?'Practical':''].filter(Boolean).join(' · ');
 
+const flow=COURSE.flatMap(c=>c[2]).map(id=>subs.find(s=>s.id===id)), after=s=>flow.slice(flow.indexOf(s)+1).find(x=>TOPICS[x.id]);
+const started=s=>{const d=data[s.id]||{};return d.quiz!=null||d.recap||d.learn;};
+const tile=(x,no)=>{const on=TOPICS[x.id];return `<${on?`a href="#${x.id}-learn"`:'div'} class="tile"><span class="no">${no}</span><span class="sy">${x.sym}</span><span class="nm">${x.name}</span><span class="st">${on?status(x):'Not written yet'}</span></${on?'a':'div'}>`;};
+const range=x=>x.pts[0][0].replace('C','')+'–'+x.pts.at(-1)[0].replace('C','');
+
 function map(){
- const go=ready[0];
- app.innerHTML=`<div class="band"><div><h1>Chemistry revision</h1><p>Learn it, recap it, then test yourself. ${ready.length} of ${subs.length} subtopics ${ready.length===1?'is':'are'} ready.</p><p class="next"><a href="#${go.id}-learn">Start with ${go.name.toLowerCase()}</a></p></div></div>
- <div class="wrap">${SPEC.map(s=>`<section class="sec"><h2>${s.n}. ${s.name}</h2><div class="tiles">${s.subs.map(x=>{const on=TOPICS[x.id],a=x.pts[0][0],b=x.pts.at(-1)[0];
- return `<${on?`a href="#${x.id}-learn"`:'div'} class="tile"><span class="no"><span>${a.replace('C','')}–${b.replace('C','')}</span></span><span class="sy">${x.sym}</span><span class="nm">${x.name}</span><span class="st">${on?status(x):'Not written yet'}</span></${on?'a':'div'}>`;}).join('')}</div></section>`).join('')}</div>`;
+ const bySpec=data.prefs.order==='spec', list=bySpec?subs:flow, up=list.filter(s=>TOPICS[s.id]), go=up.find(s=>!started(s))||up.find(s=>data[s.id].quiz==null)||up[0], any=up.some(started);
+ let n=0; const secs=bySpec?SPEC.map(s=>[`${s.n}. ${s.name}`,'',s.subs.map(x=>tile(x,range(x)))]):COURSE.map(([name,why,ids],i)=>[`Stage ${i+1}: ${name}`,why,ids.map(id=>tile(subs.find(x=>x.id===id),++n))]);
+ app.innerHTML=`<div class="band"><div><h1>Chemistry revision</h1><p>Learn it, recap it, then test yourself.${ready.length<subs.length?` ${ready.length} of ${subs.length} topics are ready.`:''}</p><p class="next"><a href="#${go.id}-learn">${any?'Next up':'Start with'}: ${go.name}</a></p></div></div>
+ <div class="wrap"><div class="mode order" id="order"><div class="pick" role="group" aria-label="Order of topics"><button data-o="" aria-pressed="${!bySpec}">Learning order</button><button data-o="spec" aria-pressed="${bySpec}">Spec order</button></div><p>${bySpec?'Grouped and numbered as in the specification.':'Arranged as a course, so each topic builds on the ones before it.'}</p></div>${secs.map(([h,w,t])=>`<section class="sec"><h2>${h}</h2>${w?`<p>${w}</p>`:''}<div class="tiles">${t.join('')}</div></section>`).join('')}</div>`;
+ $('#order').onclick=e=>{const b=e.target.closest('button');if(!b)return;save('prefs',{order:b.dataset.o});map();$(`#order [data-o="${b.dataset.o}"]`).focus({preventScroll:true});};
 }
 
+// ---- The specification, with a red, amber or green rating for every point
+const RAG=[[1,'Red','Not confident'],[2,'Amber','Nearly there'],[3,'Green','Confident']];
 let cq='',cf='all';
+const rag=n=>`<div class="rag" data-n="${n}" role="group" aria-label="How confident you are with ${n}">${RAG.map(([v,c,t])=>`<button data-v="${v}" aria-label="${c}: ${t.toLowerCase()}" title="${c}: ${t.toLowerCase()}" aria-pressed="${data.confidence[n]===v}"><i></i></button>`).join('')}</div>`;
+const rate=e=>{const b=e.target.closest('.rag button');if(!b)return false;const n=b.parentNode.dataset.n,v=+b.dataset.v,now=data.confidence[n]===v?0:v;save('confidence',{[n]:now});$$('button',b.parentNode).forEach(x=>x.setAttribute('aria-pressed',+x.dataset.v===now));return true;};
+const row=(s,p,link)=>{const T=TOPICS[s.id],at=link&&T&&T.sections.find(x=>x.spec.includes(p[0])&&x.id!=='summary'&&(p[0]!=='1.58C'||x.id==='cell')),t=tag(p),
+ body=`<span class="n">${p[0]}</span><span class="tx">${p[1]}${t?` <small>${t}</small>`:''}</span>`;return `<div class="pt">${at?`<a class="go" href="#${s.id}-learn" data-to="${at.id}">${body}</a>`:`<div class="go">${body}</div>`}${rag(p[0])}</div>`;};
+const tally=ps=>{const c=[0,0,0,0];ps.forEach(p=>c[data.confidence[p[0]]||0]++);return c;};
+const meter=ps=>{const c=tally(ps);return `<span class="meter" role="img" aria-label="${c[3]} green, ${c[2]} amber, ${c[1]} red, ${c[0]} not rated">${[3,2,1].map(v=>`<i data-v="${v}" style="width:${c[v]/ps.length*100}%"></i>`).join('')}</span>`;};
+const everyPt=subs.flatMap(s=>s.pts);
 function checklist(){
- const done=ready.reduce((a,s)=>a+s.pts.length,0);
- app.innerHTML=`<div class="band"><div><h1>Spec checklist</h1><p>All ${total} points in the 4CH1 specification. ${done} are written up so far. Rate how confident you feel about each one, then filter to find what needs work.</p></div></div>
- <div class="wrap cl"><div class="filters"><input id="find" type="search" placeholder="Search, e.g. catalyst or 3.11" aria-label="Search the specification"><div class="pick" id="cf">${[['all','All'],['ready','Written up'],['weak','Not confident'],['prac','Practicals'],['p2','Paper 2 only']].map(([v,t])=>`<button data-v="${v}" aria-pressed="${v===cf}">${t}</button>`).join('')}</div></div><p id="count" role="status"></p><div id="list"></div></div>`;
+ app.innerHTML=`<div class="band"><div><h1>Specification</h1><p>All ${total} points you can be examined on. Choose a point to open its notes. Use the circles to rate how confident you are.</p></div></div>
+ <div class="wrap cl"><div id="sum"></div><div class="filters"><input id="find" type="search" placeholder="Search, e.g. catalyst or 3.11" aria-label="Search the specification"><div class="pick" id="cf">${[['all','All'],['1','Red'],['2','Amber'],['3','Green'],['0','Not rated'],['prac','Practicals'],['p2','Paper 2 only']].map(([v,t])=>`<button data-v="${v}" aria-pressed="${v===cf}">${t}</button>`).join('')}</div></div><p id="count" role="status"></p><div class="spec"><nav class="toc" aria-label="Sections">${SPEC.map(S=>`<button data-s="${S.n}">${S.n}. ${S.name}</button>`).join('')}</nav><div id="list"></div></div></div>`;
  $('#find').value=cq; $('#find').oninput=e=>{cq=e.target.value;list();};
  $('#cf').onclick=e=>{const b=e.target.closest('button');if(!b)return;cf=b.dataset.v;$$('#cf button').forEach(x=>x.setAttribute('aria-pressed',x===b));list();};
- $('#list').onclick=e=>{const b=e.target.closest('.rag button');if(!b)return;const n=b.parentNode.dataset.n,v=+b.dataset.v,now=data.confidence[n]===v?0:v;save('confidence',{[n]:now});$$('button',b.parentNode).forEach(x=>x.setAttribute('aria-pressed',+x.dataset.v===now));};
- list();
+ $('.spec .toc').onclick=e=>{const b=e.target.closest('button');if(b)$('#sec-'+b.dataset.s)?.scrollIntoView({behavior:calm?'auto':'smooth'});};
+ $('#list').onclick=e=>{if(rate(e)){sum();$$('#list .group').forEach(g=>$('.meter',g).outerHTML=meter(subs.find(s=>s.id===g.dataset.id).pts));}};
+ sum(); list();
 }
-const rag=n=>`<div class="rag" data-n="${n}" role="group" aria-label="Confidence for ${n}">${[[1,'Not yet'],[2,'Nearly'],[3,'Got it']].map(([v,t])=>`<button data-v="${v}" aria-pressed="${data.confidence[n]===v}">${t}</button>`).join('')}</div>`;
-const row=(s,p)=>{const T=TOPICS[s.id],at=T&&T.sections.find(x=>x.spec.includes(p[0])&&x.id!=='summary'&&(p[0]!=='1.58C'||x.id==='cell'));return `<div class="pt"><span class="n">${p[0]}</span><div>${p[1]}<small>${[tag(p),at?`<a href="#${s.id}-learn" data-to="${at.id}">Covered in ${s.name}: ${at.nav}</a>`:'Not written yet'].filter(Boolean).join(' · ')}</small></div>${rag(p[0])}</div>`;};
+const sum=()=>{const c=tally(everyPt);$('#sum').innerHTML=`${meter(everyPt)}<p class="key">${[3,2,1].map(v=>`<span><i class="dot" data-v="${v}"></i>${c[v]} ${RAG[v-1][2].toLowerCase()}</span>`).join('')}<span>${c[0]} not rated</span></p>`;};
 function list(){
- const q=cq.trim().toLowerCase(), ok=(s,p)=>(!q||(p[0]+' '+p[1]+' '+s.name).toLowerCase().includes(q))&&(cf==='all'||cf==='ready'&&TOPICS[s.id]||cf==='weak'&&data.confidence[p[0]]>0&&data.confidence[p[0]]<3||cf==='prac'&&p[2]||cf==='p2'&&p[0].endsWith('C'));
- let n=0; const h=SPEC.map(S=>{const b=S.subs.map(s=>{const ps=s.pts.filter(p=>ok(s,p));n+=ps.length;return ps.length?`<h3>${s.name}</h3>${ps.map(p=>row(s,p)).join('')}`:'';}).join('');return b?`<h2>${S.n}. ${S.name}</h2>${b}`:'';}).join('');
- $('#list').innerHTML=h||`<p>${cf==='weak'?'Nothing rated “Not yet” or “Nearly”.':'No spec points match that.'}</p>`; $('#count').textContent=`${n} ${n===1?'point':'points'} shown`;
+ const q=cq.trim().toLowerCase(), ok=(s,p)=>(!q||(p[0]+' '+p[1]+' '+s.name).toLowerCase().includes(q))&&(cf==='all'||cf==='prac'&&p[2]||cf==='p2'&&p[0].endsWith('C')||/^\d$/.test(cf)&&(data.confidence[p[0]]||0)===+cf);
+ let n=0; const h=SPEC.map(S=>{const b=S.subs.map(s=>{const ps=s.pts.filter(p=>ok(s,p));n+=ps.length;return ps.length?`<section class="group" data-id="${s.id}"><h3>${TOPICS[s.id]?`<a href="#${s.id}-learn">${s.name}</a>`:`${s.name} <small>Notes not written yet</small>`}${meter(s.pts)}</h3>${ps.map(p=>row(s,p,true)).join('')}</section>`:'';}).join('');return b?`<h2 id="sec-${S.n}">${S.n}. ${S.name}</h2>${b}`:'';}).join('');
+ $('#list').innerHTML=h||'<p>No spec points match that.</p>'; $('#count').textContent=`${n} ${n===1?'point':'points'} shown`;
 }
 
 let jump='';
@@ -106,8 +120,8 @@ function recap(s,T,el){
 
 function test(s,T,el){
  const marks=T.exam.reduce((a,q)=>a+q.parts.reduce((b,p)=>b+p[2].length,0),0);
- el.className='wrap test'; el.innerHTML=`<section class="noprint"><h2>Quick quiz</h2><div class="qz" id="qz"></div></section><section><h2>Exam-style questions</h2><p class="noprint">Write your answer first, here or on paper. Then open the mark scheme and tick each point you got. <b id="tot" role="status"></b></p><div id="ex">${T.exam.map((q,i)=>`<div class="eq"><h3>${i+1}. ${q.title}</h3><p class="pts">Spec ${q.spec}</p>${q.intro?`<p>${f(q.intro)}</p>`:''}${q.parts.map((p,j)=>{const id=`${i}-${j}`;return `<div class="part" data-id="${id}"><p><span class="mk">${p[2].length} ${p[2].length>1?'marks':'mark'}</span>${q.parts.length>1?`<b>(${'abcdef'[j]})</b> `:''}${f(p[0])}</p><textarea id="a-${s.id}-${id}" aria-label="Your answer to question ${i+1}${q.parts.length>1?' part '+'abcdef'[j]:''}" placeholder="Your answer"></textarea><button data-open aria-expanded="false">Show mark scheme</button><div class="sch" hidden><p><b>Model answer.</b> ${f(p[1])}</p>${p[2].map((m,k)=>`<label><input type="checkbox" id="m-${s.id}-${id}-${k}"><span>${f(m)}</span></label>`).join('')}${p[3]?`<p><b>Watch out:</b> ${f(p[3])}</p>`:''}</div></div>`;}).join('')}</div>`).join('')}</div></section><section class="noprint"><h2>How confident do you feel?</h2><p>These ratings also show on your spec checklist.</p><div id="rate">${s.pts.map(p=>row(s,p)).join('')}</div></section>`;
- $('#rate').onclick=e=>{const b=e.target.closest('.rag button');if(!b)return;const n=b.parentNode.dataset.n,v=+b.dataset.v,now=data.confidence[n]===v?0:v;save('confidence',{[n]:now});$$('button',b.parentNode).forEach(x=>x.setAttribute('aria-pressed',+x.dataset.v===now));};
+ el.className='wrap test'; el.innerHTML=`<section class="noprint"><h2>Quick quiz</h2><div class="qz" id="qz"></div></section><section><h2>Exam-style questions</h2><p class="noprint">Write your answer first, here or on paper. Then open the mark scheme and tick each point you got. <b id="tot" role="status"></b></p><div id="ex">${T.exam.map((q,i)=>`<div class="eq"><h3>${i+1}. ${q.title}</h3><p class="pts">Spec ${q.spec}</p>${q.intro?`<p>${f(q.intro)}</p>`:''}${q.parts.map((p,j)=>{const id=`${i}-${j}`;return `<div class="part" data-id="${id}"><p><span class="mk">${p[2].length} ${p[2].length>1?'marks':'mark'}</span>${q.parts.length>1?`<b>(${'abcdef'[j]})</b> `:''}${f(p[0])}</p><textarea id="a-${s.id}-${id}" aria-label="Your answer to question ${i+1}${q.parts.length>1?' part '+'abcdef'[j]:''}" placeholder="Your answer"></textarea><button data-open aria-expanded="false">Show mark scheme</button><div class="sch" hidden><p><b>Model answer.</b> ${f(p[1])}</p>${p[2].map((m,k)=>`<label><input type="checkbox" id="m-${s.id}-${id}-${k}"><span>${f(m)}</span></label>`).join('')}${p[3]?`<p><b>Watch out:</b> ${f(p[3])}</p>`:''}</div></div>`;}).join('')}</div>`).join('')}</div></section><section class="noprint"><h2>How confident do you feel?</h2><p>Red: not confident. Amber: nearly there. Green: confident. These also show on the Specification page.</p><div id="rate">${s.pts.map(p=>row(s,p)).join('')}</div>${after(s)?`<div class="bar"><a href="#${after(s).id}-learn">Next topic: ${after(s).name}</a></div>`:''}</section>`;
+ $('#rate').onclick=rate;
  const ticks={...(data[s.id]?.ticks||{})}, drafts=local.get('draft-'+s.id), tot=()=>$('#tot').textContent=`Your score: ${Object.values(ticks).filter(Boolean).length} out of ${marks}.`;
  $$('#ex textarea').forEach(t=>{t.value=drafts[t.id]||'';t.oninput=()=>{drafts[t.id]=t.value;local.set('draft-'+s.id,drafts);};});
  $$('#ex input').forEach(c=>{const k=c.id.slice(3+s.id.length);c.checked=!!ticks[k];c.onchange=()=>{ticks[k]=c.checked;save(s.id,{ticks:{...ticks}});tot();};});
@@ -136,6 +150,10 @@ function route(){
  $$('#top nav a').forEach(a=>a.removeAttribute('aria-current'));
  if(s) topic(s,m[2]); else if(h==='checklist'){ $('#nav-checklist').setAttribute('aria-current','page'); checklist(); } else { $('#nav-map').setAttribute('aria-current','page'); map(); }
 }
+// Light or dark: follows the device until the button is used, then remembers the choice.
+const th=$('#theme'), root=document.documentElement, night=matchMedia('(prefers-color-scheme:dark)'), isDark=()=>root.dataset.theme?root.dataset.theme==='dark':night.matches;
+const theme=()=>{ if(data.prefs.theme) root.dataset.theme=data.prefs.theme; th.textContent=isDark()?'Light mode':'Dark mode'; cells.forEach(c=>c.draw?.()); };
+th.hidden=false; th.onclick=()=>{ save('prefs',{theme:isDark()?'light':'dark'}); theme(); }; night.addEventListener('change',theme); theme();
 const fs=$('#full');
 if(document.fullscreenEnabled){ fs.hidden=false; fs.onclick=()=>{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();p?.catch(()=>{fs.hidden=true;});}; document.addEventListener('fullscreenchange',()=>fs.textContent=document.fullscreenElement?'Exit full screen':'Full screen'); }
 addEventListener('hashchange',()=>{route();if(!jump)scrollTo(0,0);});

@@ -5,14 +5,14 @@ const svg=(w,h,b,max=w,label='Diagram')=>`<svg viewBox="0 0 ${w} ${h}" width="${
 const uni=s=>s.replace(/\^(\d*)([+−-])/g,(m,d,c)=>[...d].map(x=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[x]).join('')+(c==='+'?'⁺':'⁻')).replace(/_(\d+)/g,(m,d)=>[...d].map(x=>'₀₁₂₃₄₅₆₇₈₉'[x]).join(''));
 const el=(x,y,k,r=5)=>k==='x'?`<path d="M${x-r*.8} ${y-r*.8}L${x+r*.8} ${y+r*.8}M${x+r*.8} ${y-r*.8}L${x-r*.8} ${y+r*.8}" class="ex"/>`:`<circle cx="${x}" cy="${y}" r="${r*.86}" class="eo"/>`;
 
-// @mol caption | n <<  ...text drawing...  >>   X = Cl, Z = Br, " = vertical double bond, M = box. "n" draws repeat-unit brackets.
-const mol1=(body,n)=>{ const L=body.replace(/^\n+|\s+$/g,'').split('\n'), s=20, W=Math.max(...L.map(l=>l.length)), w=W*s+(n?34:10), h=L.length*s+10; let b='';
+// @mol caption | n <<  ...text drawing...  >>   X = Cl, Z = Br, " = vertical double bond, M, W = boxes, Y = CH3. "n" draws repeat-unit brackets.
+const mol1=(body,n)=>{ const L=body.replace(/^\n+|\s+$/g,'').split('\n'), s=20, W=Math.max(...L.map(l=>l.length)), w=W*s+(n?34:10), h=L.length*s+10; let b='',bx='';
  const ln=(a,c,d,e)=>`<path d="M${a} ${c}L${d} ${e}" class="bd"/>`; const ox=n?14:5; let y0=null;
  L.forEach((l,j)=>[...l].forEach((c,i)=>{ const x=ox+i*s+s/2,y=5+j*s+s/2; if(c===' ')return;
   if(c==='-'){b+=ln(x-10,y,x+10,y);if(y0===null)y0=y;} else if(c==='=')b+=ln(x-10,y-3,x+10,y-3)+ln(x-10,y+3,x+10,y+3); else if(c==='|')b+=ln(x,y-10,x,y+10); else if(c==='"')b+=ln(x-3,y-10,x-3,y+10)+ln(x+3,y-10,x+3,y+10);
-  else if(c==='M')b+=`<rect x="${x-16}" y="${y-11}" width="32" height="22" class="box"/>`; else b+=T(x,y+6,{X:'Cl',Z:'Br'}[c]||c,'middle','at'); }));
+  else if(c==='M'||c==='W')bx+=`<rect x="${x-16}" y="${y-11}" width="32" height="22" class="box${c==='W'?' b2':''}"/>`; else b+=T(x,y+6,{X:'Cl',Z:'Br',Y:'CH₃'}[c]||c,'middle','at'); }));
  if(n){ const br=(x,d)=>`<path d="M${x+d*7} 4H${x}V${h-4}H${x+d*7}" class="bd"/>`; b+=br(ox+s*.5,1)+br(ox+(W-.5)*s,-1)+T(ox+W*s+3,h-4,'n','middle','it'); }
- return svg(w,h,b,w*1.15,'Displayed formula'); };
+ return svg(w,h,b+bx,w*1.15,'Displayed formula'); };
 DIAGRAM.mol=(a,body)=>`<div class="mols">${body.split(/^---$/m).map((d,i)=>{const [c,n]=(a.split(';')[i]||'').split('|').map(x=>x.trim());return `<figure>${mol1(d,n)}<figcaption>${inline(c)}</figcaption></figure>`;}).join('')}</div>`;
 
 // Shell positions: singles first, then pairs.
@@ -48,7 +48,7 @@ DIAGRAM.profile=a=>{const [k,r='reactants',p='products',cat]=a.split(';').map(s=
  b+=`<path d="M70 ${yr}H190M340 ${yp}H480" class="bold"/>`+T(130,yr+(ex?-9:22),uni(r))+T(415,yp+(ex?22:-9),uni(p));
  if(!lv) b+=`<path d="M190 ${yr}C230 ${yr} 225 ${top} 262 ${top}S300 ${yp} 340 ${yp}" class="cv"/>`; if(cat){const c=ex?92:88;b+=`<path d="M190 ${yr}C230 ${yr} 230 ${c} 262 ${c}S300 ${yp} 340 ${yp}" class="cv dash"/>`+T(352,72,'without catalyst','start')+T(352,92,'- - - with catalyst','start');}
  b+=`<path d="M190 ${yr}H${lv?345:340}" class="guide"/>`; const ar=(x,y1,y2)=>{const d=y2>y1?1:-1;return `<path d="M${x} ${y1}V${y2}M${x-5} ${y2-9*d}L${x} ${y2}L${x+5} ${y2-9*d}" class="ar"/>`;};
- b+=ar(325,yr,yp)+T(334,(yr+yp)/2+6,'ΔH','start','at'); if(!lv) b+=ar(262,yr,top+2)+T(268,yr-10,'E<tspan font-size="12" dy="4">a</tspan>','start','at'); return `<figure>${svg(510,290,b,560,(ex?'Exothermic':'Endothermic')+(lv?' energy level diagram':' reaction profile'))}</figure>`;};
+ b+=ar(325,yr,yp)+T(334,(yr+yp)/2+6,'ΔH','start','at'); if(!lv) b+=ar(262,yr,top+2)+T(268,cat?82:yr-10,'E<tspan font-size="12" dy="4">a</tspan>','start','at'); return `<figure>${svg(510,290,b,560,(ex?'Exothermic':'Endothermic')+(lv?' energy level diagram':' reaction profile'))}</figure>`;};
 
 // @plot <<  JSON  >>
 DIAGRAM.plot=(a,body)=>{const d=JSON.parse(body),[x0,x1]=d.x,[y0,y1]=d.y,X=v=>62+(v-x0)/(x1-x0)*410,Y=v=>240-(v-y0)/(y1-y0)*215,C=['var(--link)','var(--copper)','var(--ok)','var(--soft)']; let b='';

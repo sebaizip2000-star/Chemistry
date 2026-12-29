@@ -19,7 +19,7 @@ function scene(el,calm,o){
  el.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; const p=b.closest('.pick'); if(p){ const u=o.ui[p.dataset.u]; s.v[u.id]=b.dataset.v; marks(); if(u.f) u.f(s,b); else reset(); s.say(typeof o.say==='function'?o.say(s):o.say||''); draw(); } else if(b.dataset.u){ o.ui[b.dataset.u].f(s,b); if(typeof o.say==='function') s.say(o.say(s)); draw(); } });
  el.addEventListener('input',e=>{ if(e.target.type==='range'){ s.v[o.ui[e.target.dataset.u].id]=+e.target.value; if(typeof o.say==='function') s.say(o.say(s)); draw(); } });
  marks(); const ro=new ResizeObserver(()=>{ if(cv.clientWidth&&cv.clientWidth!==s.W) reset(); }); ro.observe(cv); const io=new IntersectionObserver(e=>{ seen=e[0].isIntersecting; loop(); }); io.observe(cv);
- return {stop(){ dead=true; ro.disconnect(); io.disconnect(); }};
+ return {draw(){ if(s.W) draw(); },stop(){ dead=true; ro.disconnect(); io.disconnect(); }};
 }
 const ball=(g,x,y,r,c,t,a=1)=>{ g.globalAlpha=a; g.beginPath(); g.arc(x,y,r,0,7); g.fillStyle=c; g.fill(); g.lineWidth=1.2; g.strokeStyle='#ffffffaa'; g.stroke(); if(t){ g.fillStyle='#fff'; g.font=`700 ${Math.max(9,r*(t.length>2?.72:.95))}px ${FN}`; g.fillText(t,x,y+.5); } g.globalAlpha=1; };
 const frame=(s,g,x=1,y=1,w=s.W-2,h=s.H-2)=>{ g.lineWidth=2; g.strokeStyle=s.ink; g.beginPath(); g.roundRect(x,y,w,h,6); g.stroke(); };
