@@ -109,6 +109,12 @@ Repeating “it is a noble gas” or “it is unreactive” explains nothing. Me
 - It has no electrons
 - It has strong covalent bonds
 > “It is a noble gas” does not explain anything.
+? Where are the non-metals found in the Periodic Table? @1.21
+= On the right-hand side
+- On the left-hand side
+- In the middle block
+- Along the bottom row
+> The stepped line separates them from the metals on the left and in the middle.
 `,exam:`
 # Using position @1.18, 1.19, 1.22
 An element Q has the electronic configuration 2,8,6.
