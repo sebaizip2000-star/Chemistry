@@ -18,14 +18,14 @@ const tag=p=>[p[0].endsWith('C')?'Paper 2 only':'',p[2]?'Practical':''].filter(B
 
 const flow=COURSE.flatMap(c=>c[2]).map(id=>subs.find(s=>s.id===id)), after=s=>flow.slice(flow.indexOf(s)+1).find(x=>TOPICS[x.id]);
 const started=s=>{const d=data[s.id]||{};return d.quiz!=null||d.recap||d.learn;};
-const tile=(x,no)=>{const on=TOPICS[x.id];return `<${on?`a href="#${x.id}-learn"`:'div'} class="tile"><span class="no">${no}</span><span class="sy">${x.sym}</span><span class="nm">${x.name}</span><span class="st">${on?status(x):'Not written yet'}</span></${on?'a':'div'}>`;};
+const tile=(x,no)=>{const on=TOPICS[x.id];return `<${on?`a href="#${x.id}-learn"`:'div'} class="tile" data-sec="${x.sec.n}"><span class="no">${no}</span><span class="sy">${x.sym}</span><span class="nm">${x.name}</span><span class="st">${on?status(x):'Not written yet'}</span></${on?'a':'div'}>`;};
 const range=x=>x.pts[0][0].replace('C','')+'–'+x.pts.at(-1)[0].replace('C','');
 
 function map(){
  const bySpec=data.prefs.order==='spec', list=bySpec?subs:flow, up=list.filter(s=>TOPICS[s.id]), go=up.find(s=>!started(s))||up.find(s=>data[s.id].quiz==null)||up[0], any=up.some(started);
- let n=0; const secs=bySpec?SPEC.map(s=>[`${s.n}. ${s.name}`,'',s.subs.map(x=>tile(x,range(x)))]):COURSE.map(([name,why,ids],i)=>[`Stage ${i+1}: ${name}`,why,ids.map(id=>tile(subs.find(x=>x.id===id),++n))]);
- app.innerHTML=`<div class="band"><div><h1>Chemistry revision</h1><p>Learn it, recap it, then test yourself.${ready.length<subs.length?` ${ready.length} of ${subs.length} topics are ready.`:''}</p><p class="next"><a href="#${go.id}-learn">${any?'Next up':'Start with'}: ${go.name}</a></p></div></div>
- <div class="wrap"><div class="mode order" id="order"><div class="pick" role="group" aria-label="Order of topics"><button data-o="" aria-pressed="${!bySpec}">Learning order</button><button data-o="spec" aria-pressed="${bySpec}">Spec order</button></div><p>${bySpec?'Grouped and numbered as in the specification.':'Arranged as a course, so each topic builds on the ones before it.'}</p></div>${secs.map(([h,w,t])=>`<section class="sec"><h2>${h}</h2>${w?`<p>${w}</p>`:''}<div class="tiles">${t.join('')}</div></section>`).join('')}</div>`;
+ let n=0; const secs=bySpec?SPEC.map(s=>[`${s.n}. ${s.name}`,'',s.subs.map(x=>tile(subs.find(y=>y.id===x.id),range(x))),s.n]):COURSE.map(([name,why,ids],i)=>[`Stage ${i+1}: ${name}`,why,ids.map(id=>tile(subs.find(x=>x.id===id),++n))]);
+ app.innerHTML=`<div class="band"><div><h1>Chemistry revision</h1><p>Learn it, recap it, then test yourself.${ready.length<subs.length?` ${ready.length} of ${subs.length} topics are ready.`:''}</p><p class="next"><a href="#${go.id}-learn">${any?'Next up':'Start with'}: ${go.name}</a></p>${ART.home}</div></div>
+ <div class="wrap"><div class="mode order" id="order"><div class="pick" role="group" aria-label="Order of topics"><button data-o="" aria-pressed="${!bySpec}">Learning order</button><button data-o="spec" aria-pressed="${bySpec}">Spec order</button></div><p>${bySpec?'Grouped and numbered as in the specification.':'Arranged as a course, so each topic builds on the ones before it.'}</p></div>${bySpec?'':`<p class="key2">${SPEC.map(S=>`<span data-sec="${S.n}"><i></i>${S.name}</span>`).join('')}</p>`}${secs.map(([h,w,t,n])=>`<section class="sec"${n?` data-sec="${n}"`:''}><h2>${h}</h2>${w?`<p>${w}</p>`:''}<div class="tiles">${t.join('')}</div></section>`).join('')}</div>`;
  $('#order').onclick=e=>{const b=e.target.closest('button');if(!b)return;save('prefs',{order:b.dataset.o});map();$(`#order [data-o="${b.dataset.o}"]`).focus({preventScroll:true});};
 }
 
@@ -41,7 +41,7 @@ const meter=ps=>{const c=tally(ps);return `<span class="meter" role="img" aria-l
 const everyPt=subs.flatMap(s=>s.pts);
 function checklist(){
  app.innerHTML=`<div class="band"><div><h1>Specification</h1><p>All ${total} points you can be examined on. Choose a point to open its notes. Use the circles to rate how confident you are.</p></div></div>
- <div class="wrap cl"><div id="sum"></div><div class="filters"><input id="find" type="search" placeholder="Search, e.g. catalyst or 3.11" aria-label="Search the specification"><div class="pick" id="cf">${[['all','All'],['1','Red'],['2','Amber'],['3','Green'],['0','Not rated'],['prac','Practicals'],['p2','Paper 2 only']].map(([v,t])=>`<button data-v="${v}" aria-pressed="${v===cf}">${t}</button>`).join('')}</div></div><p id="count" role="status"></p><div class="spec"><nav class="toc" aria-label="Sections">${SPEC.map(S=>`<button data-s="${S.n}">${S.n}. ${S.name}</button>`).join('')}</nav><div id="list"></div></div></div>`;
+ <div class="wrap cl"><div id="sum"></div><div class="filters"><input id="find" type="search" placeholder="Search, e.g. catalyst or 3.11" aria-label="Search the specification"><div class="pick" id="cf">${[['all','All'],['1','Red'],['2','Amber'],['3','Green'],['0','Not rated'],['prac','Practicals'],['p2','Paper 2 only']].map(([v,t])=>`<button data-v="${v}" aria-pressed="${v===cf}">${t}</button>`).join('')}</div></div><p id="count" role="status"></p><div class="spec"><nav class="toc" aria-label="Sections">${SPEC.map(S=>`<button data-s="${S.n}" data-sec="${S.n}">${S.n}. ${S.name}</button>`).join('')}</nav><div id="list"></div></div></div>`;
  $('#find').value=cq; $('#find').oninput=e=>{cq=e.target.value;list();};
  $('#cf').onclick=e=>{const b=e.target.closest('button');if(!b)return;cf=b.dataset.v;$$('#cf button').forEach(x=>x.setAttribute('aria-pressed',x===b));list();};
  $('.spec .toc').onclick=e=>{const b=e.target.closest('button');if(b)$('#sec-'+b.dataset.s)?.scrollIntoView({behavior:calm?'auto':'smooth'});};
@@ -51,7 +51,7 @@ function checklist(){
 const sum=()=>{const c=tally(everyPt);$('#sum').innerHTML=`${meter(everyPt)}<p class="key">${[3,2,1].map(v=>`<span><i class="dot" data-v="${v}"></i>${c[v]} ${RAG[v-1][2].toLowerCase()}</span>`).join('')}<span>${c[0]} not rated</span></p>`;};
 function list(){
  const q=cq.trim().toLowerCase(), ok=(s,p)=>(!q||(p[0]+' '+p[1]+' '+s.name).toLowerCase().includes(q))&&(cf==='all'||cf==='prac'&&p[2]||cf==='p2'&&p[0].endsWith('C')||/^\d$/.test(cf)&&(data.confidence[p[0]]||0)===+cf);
- let n=0; const h=SPEC.map(S=>{const b=S.subs.map(s=>{const ps=s.pts.filter(p=>ok(s,p));n+=ps.length;return ps.length?`<section class="group" data-id="${s.id}"><h3>${TOPICS[s.id]?`<a href="#${s.id}-learn">${s.name}</a>`:`${s.name} <small>Notes not written yet</small>`}${meter(s.pts)}</h3>${ps.map(p=>row(s,p,true)).join('')}</section>`:'';}).join('');return b?`<h2 id="sec-${S.n}">${S.n}. ${S.name}</h2>${b}`:'';}).join('');
+ let n=0; const h=SPEC.map(S=>{const b=S.subs.map(s=>{const ps=s.pts.filter(p=>ok(s,p));n+=ps.length;return ps.length?`<section class="group" data-id="${s.id}" data-sec="${S.n}"><h3>${TOPICS[s.id]?`<a href="#${s.id}-learn">${s.name}</a>`:`${s.name} <small>Notes not written yet</small>`}${meter(s.pts)}</h3>${ps.map(p=>row(s,p,true)).join('')}</section>`:'';}).join('');return b?`<h2 id="sec-${S.n}" class="sech" data-sec="${S.n}">${S.n}. ${S.name}</h2>${b}`:'';}).join('');
  $('#list').innerHTML=h||'<p>No spec points match that.</p>'; $('#count').textContent=`${n} ${n===1?'point':'points'} shown`;
 }
 
@@ -59,7 +59,7 @@ let jump='';
 document.addEventListener('click',e=>{const a=e.target.closest('[data-to]');if(a)jump=a.dataset.to;});
 function topic(s,tab){
  const T=TOPICS[s.id];
- app.innerHTML=`<div class="band topic"><div><p class="crumb">${s.sec.n}. ${s.sec.name} · spec ${s.pts[0][0]} to ${s.pts.at(-1)[0]}${T.paper?' · '+T.paper:''}</p><h1>${s.name}</h1><p>${T.lead}</p><nav class="tabs" aria-label="${s.name}">${['learn','recap','test'].map(t=>`<a href="#${s.id}-${t}" ${t===tab?'aria-current="page"':''}>${t[0].toUpperCase()+t.slice(1)}</a>`).join('')}</nav></div></div><div class="wrap" id="tab"></div>`;
+ app.innerHTML=`<div class="band topic"><div>${ART[s.sec.n]}<p class="crumb">${s.sec.n}. ${s.sec.name} · spec ${s.pts[0][0]} to ${s.pts.at(-1)[0]}${T.paper?' · '+T.paper:''}</p><h1>${s.name}</h1><p>${T.lead}</p><nav class="tabs" aria-label="${s.name}">${['learn','recap','test'].map(t=>`<a href="#${s.id}-${t}" ${t===tab?'aria-current="page"':''}>${t[0].toUpperCase()+t.slice(1)}</a>`).join('')}</nav></div></div><div class="wrap" id="tab"></div>`;
  ({learn,recap,test})[tab](s,T,$('#tab'));
 }
 const mark=(s,tab,el,text,next)=>{ const d=()=>data[s.id]?.[tab]; el.innerHTML=`<button id="mark-${tab}" aria-pressed="${!!d()}">${d()?'Marked as read':text}</button><a href="#${s.id}-${next}">Go to ${next[0].toUpperCase()+next.slice(1)}</a>`; $('button',el).onclick=()=>{save(s.id,{[tab]:!d()});mark(s,tab,el,text,next);}; };
@@ -148,6 +148,7 @@ function route(){
  cells.forEach(c=>c.stop()); cells=[];
  const h=location.hash.slice(1), m=h.match(/^(.+)-(learn|recap|test)$/), s=m&&ready.find(x=>x.id===m[1]);
  $$('#top nav a').forEach(a=>a.removeAttribute('aria-current'));
+ if(s) app.dataset.sec=s.sec.n; else delete app.dataset.sec;
  if(s) topic(s,m[2]); else if(h==='checklist'){ $('#nav-checklist').setAttribute('aria-current','page'); checklist(); } else { $('#nav-map').setAttribute('aria-current','page'); map(); }
 }
 // Light or dark: follows the device until the button is used, then remembers the choice.
