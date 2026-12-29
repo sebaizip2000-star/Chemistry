@@ -1,4 +1,5 @@
 // Animations, placed from the notes with "@anim name argument".
+const lit={dark:false}; // whether the page is dark, for ball()
 const ANIM={}; // name -> function(element, calm, argument) returning something with stop()
 {
 const rnd=(a,b)=>a+Math.random()*(b-a), FN='"Atkinson Hyperlegible Next",system-ui,sans-serif';
@@ -10,7 +11,7 @@ function scene(el,calm,o){
  for(const u of o.ui||[]){ if(u.r) s.v[u.id]=u.v; if(u.pick) s.v[u.id]=u.pick[0][0]; }
  s.say=t=>{ if(say.dataset.t!==t){ say.dataset.t=t; say.innerHTML=chem(t); } };
  const marks=()=>el.querySelectorAll('.pick').forEach(p=>p.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(s.v[o.ui[p.dataset.u].id]))));
- const draw=()=>{ const st=getComputedStyle(cv); s.ink=st.color; s.dark=document.documentElement.dataset.theme==='dark'||document.documentElement.dataset.theme!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches; g.clearRect(0,0,s.W,s.H); g.textAlign='center'; g.textBaseline='middle'; g.lineCap='round'; g.font='600 14px '+FN; o.draw(s,g); };
+ const draw=()=>{ const st=getComputedStyle(cv); s.ink=st.color; s.dark=lit.dark=document.documentElement.dataset.theme==='dark'||document.documentElement.dataset.theme!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches; g.clearRect(0,0,s.W,s.H); g.textAlign='center'; g.textBaseline='middle'; g.lineCap='round'; g.font='600 14px '+FN; o.draw(s,g); };
  const step=dt=>{ s.t+=dt; o.step(s,dt); };
  const reset=()=>{ s.W=cv.clientWidth||320; s.H=o.h?o.h(s.W):300; const d=devicePixelRatio||1; cv.width=s.W*d; cv.height=s.H*d; cv.style.height=s.H+'px'; g.setTransform(d,0,0,d,0,0); s.t=0; o.init(s); s.say(typeof o.say==='function'?o.say(s):o.say||''); for(let i=0;i<(calm?(o.warp||3):0)*60;i++) step(1/60); draw(); };
  const loop=()=>{ if(raf||dead||!on||!seen) return; const f=t=>{ raf=0; if(dead||!on||!seen){last=0;return;} step(Math.min(.034,(t-(last||t))/1000)); last=t; draw(); raf=requestAnimationFrame(f); }; raf=requestAnimationFrame(f); };
@@ -21,7 +22,8 @@ function scene(el,calm,o){
  marks(); const ro=new ResizeObserver(()=>{ if(cv.clientWidth&&cv.clientWidth!==s.W) reset(); }); ro.observe(cv); const io=new IntersectionObserver(e=>{ seen=e[0].isIntersecting; loop(); }); io.observe(cv);
  return {draw(){ if(s.W) draw(); },stop(){ dead=true; ro.disconnect(); io.disconnect(); }};
 }
-const ball=(g,x,y,r,c,t,a=1)=>{ g.globalAlpha=a; g.beginPath(); g.arc(x,y,r,0,7); g.fillStyle=c; g.fill(); g.lineWidth=1.2; g.strokeStyle='#ffffffaa'; g.stroke(); if(t){ g.fillStyle='#fff'; g.font=`700 ${Math.max(9,r*(t.length>2?.72:.95))}px ${FN}`; g.fillText(t,x,y+.5); } g.globalAlpha=1; };
+const ball=(g,x,y,r,c,t,a=1)=>{ if(c==='#1c56b8'&&!lit.dark) c='#5f6a70'; // plain blue is only used on the dark page
+ g.globalAlpha=a; g.beginPath(); g.arc(x,y,r,0,7); g.fillStyle=c; g.fill(); g.lineWidth=1.2; g.strokeStyle='#ffffffaa'; g.stroke(); if(t){ g.fillStyle='#fff'; g.font=`700 ${Math.max(9,r*(t.length>2?.72:.95))}px ${FN}`; g.fillText(t,x,y+.5); } g.globalAlpha=1; };
 const frame=(s,g,x=1,y=1,w=s.W-2,h=s.H-2)=>{ g.lineWidth=2; g.strokeStyle=s.ink; g.beginPath(); g.roundRect(x,y,w,h,6); g.stroke(); };
 // Free-moving particles in a box: bounce off walls and each other.
 const fly=(P,dt,x0,y0,x1,y1,k=1,hit)=>{ for(const p of P){ p.x+=p.vx*dt*k; p.y+=p.vy*dt*k; if(p.x<x0+p.r){p.x=x0+p.r;p.vx=Math.abs(p.vx);} if(p.x>x1-p.r){p.x=x1-p.r;p.vx=-Math.abs(p.vx);} if(p.y<y0+p.r){p.y=y0+p.r;p.vy=Math.abs(p.vy);} if(p.y>y1-p.r){p.y=y1-p.r;p.vy=-Math.abs(p.vy);} }
