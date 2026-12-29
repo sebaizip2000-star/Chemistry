@@ -8,7 +8,7 @@ const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(
 
 // ---- Saved progress lives in store.js
 const {data,save,local}=Store, note=t=>$('#saved').textContent=t;
-Store.start(['confidence','prefs','emergency',...subs.map(s=>s.id)],note,()=>{ if(!busy()) route(); });
+Store.start(['confidence','prefs','emergency','facts',...subs.map(s=>s.id)],note,()=>{ if(!busy()) route(); });
 const busy=()=>/-(test|learn)$|^#emergency-/.test(location.hash)&&scrollY>200||document.activeElement?.matches('textarea,input');
 
 // ---- Pages
@@ -25,7 +25,7 @@ function map(){
  const bySpec=data.prefs.order==='spec', list=bySpec?subs:flow, up=list.filter(s=>TOPICS[s.id]), go=up.find(s=>!started(s))||up.find(s=>data[s.id].quiz==null)||up[0], any=up.some(started);
  let n=0; const secs=bySpec?SPEC.map(s=>[`${s.n}. ${s.name}`,'',s.subs.map(x=>tile(subs.find(y=>y.id===x.id),range(x))),s.n]):COURSE.map(([name,why,ids],i)=>[`Stage ${i+1}: ${name}`,why,ids.map(id=>tile(subs.find(x=>x.id===id),++n))]);
  app.innerHTML=`<div class="band"><div><h1>Chemistry revision</h1><p>Learn it, recap it, then test yourself.${ready.length<subs.length?` ${ready.length} of ${subs.length} topics are ready.`:''}</p><p class="next"><a href="#${go.id}-learn">${any?'Next up':'Start with'}: ${go.name}</a><a class="alt" href="#emergency">Short on time? Emergency course</a></p>${ART.home}</div></div>
- <div class="wrap"><div class="mode order" id="order"><div class="pick" role="group" aria-label="Order of topics"><button data-o="" aria-pressed="${!bySpec}">Learning order</button><button data-o="spec" aria-pressed="${bySpec}">Spec order</button></div><p>${bySpec?'Grouped and numbered as in the specification.':'Arranged as a course, so each topic builds on the ones before it.'}</p></div>${bySpec?'':`<p class="key2">${SPEC.map(S=>`<span data-sec="${S.n}"><i></i>${S.name}</span>`).join('')}</p>`}${secs.map(([h,w,t,n])=>`<section class="sec"${n?` data-sec="${n}"`:''}><h2>${h}</h2>${w?`<p>${w}</p>`:''}<div class="tiles">${t.join('')}</div></section>`).join('')}</div>`;
+ <div class="wrap home"><aside class="heart"><h2>Learn by heart</h2><p>Short lists to memorise, each with a self-test.</p><ul>${FACTS.map(x=>{const b=data.facts?.[x.id]?.best;return `<li><a href="#facts-${x.id}-learn"><b>${x.name}</b><span>${x.why}</span>${b!=null?`<small>Best: ${b}%</small>`:''}</a></li>`;}).join('')}</ul></aside><div><div class="mode order" id="order"><div class="pick" role="group" aria-label="Order of topics"><button data-o="" aria-pressed="${!bySpec}">Learning order</button><button data-o="spec" aria-pressed="${bySpec}">Spec order</button></div><p>${bySpec?'Grouped and numbered as in the specification.':'Arranged as a course, so each topic builds on the ones before it.'}</p></div>${bySpec?'':`<p class="key2">${SPEC.map(S=>`<span data-sec="${S.n}"><i></i>${S.name}</span>`).join('')}</p>`}${secs.map(([h,w,t,n])=>`<section class="sec"${n?` data-sec="${n}"`:''}><h2>${h}</h2>${w?`<p>${w}</p>`:''}<div class="tiles">${t.join('')}</div></section>`).join('')}</div></div>`;
  $('#order').onclick=e=>{const b=e.target.closest('button');if(!b)return;save('prefs',{order:b.dataset.o});map();$(`#order [data-o="${b.dataset.o}"]`).focus({preventScroll:true});};
 }
 
@@ -133,6 +133,53 @@ function stop(x){
  const end=()=>{const d=eData(x.id).done;$('#end').innerHTML=`<button id="edone" aria-pressed="${!!d}">${d?'Stop done':'Mark this stop as done'}</button>${next?`<a href="#emergency-${next.id}">Next stop: ${next.name}</a>`:'<a href="#emergency">Back to the emergency course</a>'}`;$('#edone').onclick=()=>{save('emergency',{[x.id]:{...eData(x.id),done:!d}});end();$('#edone').focus({preventScroll:true});};}; end();
 }
 
+// ---- Learn by heart: lists to memorise (facts.js), with the answers hidden on request, and flashcards
+const show=t=>t[0]==='@'?`<svg viewBox="0 0 120 110" class="dg kit" role="img" aria-label="Drawing of apparatus">${KIT[t.slice(1)]}</svg>`:inline(t.replace(/\{(#\w+)\} ?/g,'<i class="sw" style="background:$1"></i>'));
+const only2='<small class="p2">Paper 2 only</small>';
+function factPage(x,tab){
+ const n=x.groups.reduce((a,g)=>a+g.rows.length,0);
+ app.innerHTML=`<div class="band topic"><div><p class="crumb"><a href="#map">Topics</a> · learn by heart</p><h1>${x.name}</h1><p>${x.lead}</p></div></div><div class="tbar"><div><nav class="tabs" aria-label="${x.name}">${[['learn','Learn'],['test','Test<span class="lg"> yourself</span>']].map(([k,t])=>`<a href="#facts-${x.id}-${k}" ${k===tab?'aria-current="page"':''}>${t}</a>`).join('')}</nav>${tab==='learn'?'<button id="hide" class="switch" role="switch" aria-checked="false"><span>Hide <span class="lg">the </span>answers</span><i></i></button>':''}</div></div><div class="wrap" id="tab"></div>`;
+ tab==='learn'?factLearn(x,n):factTest(x,n);
+}
+function factLearn(x,n){
+ const row=(r,g)=>`<tr>${r.c.map((c,i)=>i?`<td><button class="k" tabindex="-1">${show(c)}</button></td>`:`<th scope="row">${show(c)}${r.two&&!g.p2?only2:''}</th>`).join('')}</tr>`;
+ $('#tab').innerHTML=`<div class="learn"><nav class="toc" aria-label="On this page">${x.groups.map((g,i)=>`<button data-s="g${i}">${g.t}</button>`).join('')}</nav><div class="body facts"><p id="modesay" role="status"></p>${x.groups.map((g,i)=>`<section id="g${i}"><h2>${g.t}${g.p2?only2:''}</h2>${g.say.map(t=>`<p>${inline(t)}</p>`).join('')}<div class="scroll"><table class="c${g.heads.length}"><thead><tr>${g.heads.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${g.rows.map(q=>row(q,g)).join('')}</tbody></table></div></section>`).join('')}
+ <div class="bar"><a href="#facts-${x.id}-test">Test yourself on these</a></div><h2 class="more">More to learn by heart</h2><p class="others">${FACTS.filter(y=>y!==x).map(y=>`<a href="#facts-${y.id}-learn">${y.name}</a>`).join('')}</p></div></div>`;
+ const b=$('.facts'), ks=$$('.k',b); let on=false;
+ const say=()=>$('#modesay').textContent=on?'Say each answer, then tap the row to check it.':`${n} facts. Read them, hide the answers, then test yourself.`; say();
+ const lab=k=>on&&!k.classList.contains('show')?k.setAttribute('aria-label','Hidden, press to reveal'):k.removeAttribute('aria-label');
+ $('#hide').onclick=()=>{on=!on;b.classList.toggle('hide',on);ks.forEach(k=>{k.classList.remove('show');k.tabIndex=on?0:-1;lab(k);});$('#hide').setAttribute('aria-checked',on);say();};
+ $$('tbody tr',b).forEach(t=>t.onclick=()=>{if(!on)return;const c=$$('.k',t),to=!c.every(k=>k.classList.contains('show'));c.forEach(k=>{k.classList.toggle('show',to);lab(k);});});
+ $$('table',b).forEach(t=>{const h=[...t.rows[0].cells].map(c=>c.textContent);$$('tbody tr',t).forEach(q=>[...q.cells].forEach((c,i)=>c.dataset.l=h[i]));});
+ toc($('.toc'));
+}
+function factTest(x,n){
+ const el=$('#tab'), key=(g,r)=>g.t+'|'+r.c[0], all=x.groups.flatMap(g=>g.rows.map(r=>({g,r,k:key(g,r)}))), saved=()=>data.facts?.[x.id]||{};
+ let pick=new Set(x.groups.map(g=>g.t)), swap=false, run=null; el.className='wrap test cards';
+ const keep=o=>save('facts',{[x.id]:{...saved(),...o}});
+ const intro=()=>{ const miss=all.filter(c=>(saved().missed||[]).includes(c.k)), cards=()=>all.filter(c=>pick.has(c.g.t));
+  el.innerHTML=`<section><h2>Flashcards</h2><p>Answer in your head or on paper, then check. Cards you miss come round again until you know them.${saved().best!=null?` Your best first-time score is <b>${saved().best}%</b>.`:''}</p>${x.groups.length>1?`<div class="pick" id="fg" role="group" aria-label="What to include">${x.groups.map((g,i)=>`<button data-i="${i}" aria-pressed="true">${g.t}</button>`).join('')}</div>`:''}${x.flip?'<label class="flip"><input type="checkbox" id="flip"> <span>Ask the other way round: show the answer, name what it is</span></label>':''}<div class="ctl"><button class="main" id="fs"></button>${miss.length?`<button id="fm">Practise the ${miss.length} you missed</button>`:''}</div></section>`;
+  const say=()=>{const c=cards().length;$('#fs').textContent=c?`Start with ${c} card${c>1?'s':''}`:'Choose at least one list';$('#fs').disabled=!c;}; say();
+  $$('#fg button').forEach(b=>{b.setAttribute('aria-pressed',pick.has(x.groups[b.dataset.i].t));b.onclick=()=>{const t=x.groups[b.dataset.i].t;pick.has(t)?pick.delete(t):pick.add(t);b.setAttribute('aria-pressed',pick.has(t));say();};}); say();
+  if($('#flip')){ $('#flip').checked=swap; $('#flip').onchange=e=>swap=e.target.checked; }
+  $('#fs').onclick=()=>start(cards()); if(miss.length) $('#fm').onclick=()=>start(miss);
+ };
+ const start=c=>{ run={q:shuffle(c),n:c.length,known:0,miss:new Set()}; card(); };
+ const card=()=>{ const {g,r}=run.q[0], flip=swap&&r.c.length===2, ask=flip?1:0;
+  el.innerHTML=`<section><div class="track"><i style="width:${run.known/run.n*100}%"></i></div><p class="pts">${g.t} · ${run.known} of ${run.n} known</p><div class="card"><p class="cue">${g.heads[ask]}</p><div class="ask">${show(r.c[ask])}${r.two?only2:''}</div><div class="ans" id="fa" aria-live="polite"></div></div><div class="ctl" id="fc"><button class="main" id="fw">Show answer</button><button id="fq">Stop</button></div></section>`;
+  $('#fw').onclick=()=>{ $('#fa').innerHTML=r.c.map((c,i)=>i===ask?'':`<p><span class="cue">${g.heads[i]}</span>${show(c)}</p>`).join(''); $('#fc').innerHTML='<button class="main" id="fy">I knew it</button><button id="fn">Not yet</button><button id="fq">Stop</button>';
+   $('#fy').onclick=()=>next(true); $('#fn').onclick=()=>next(false); $('#fq').onclick=intro; $('#fy').focus({preventScroll:true}); };
+  $('#fq').onclick=intro; $('#fw').focus({preventScroll:true});
+ };
+ const next=ok=>{ const c=run.q.shift(); if(ok) run.known++; else { run.miss.add(c.k); run.q.splice(Math.min(4,run.q.length),0,c); }
+  const m=new Set(saved().missed||[]); if(!ok) m.add(c.k); else if(!run.miss.has(c.k)) m.delete(c.k); keep({missed:[...m]}); run.q.length?card():end(); };
+ const end=()=>{ const right=run.n-run.miss.size, pc=Math.round(right/run.n*100); if(run.n===n) keep({best:Math.max(saved().best??0,pc)});
+  const bad=all.filter(c=>run.miss.has(c.k));
+  el.innerHTML=`<section><h2>You knew ${right} of ${run.n} first time</h2>${bad.length?`<p>These needed another look:</p><ul class="again">${bad.map(c=>`<li><b>${show(c.r.c[0])}</b><span>${c.r.c.slice(1).map(show).join(' · ')}</span></li>`).join('')}</ul>`:'<p>Every one right.</p>'}<div class="ctl">${bad.length?'<button class="main" id="fr">Practise those again</button>':''}<button id="fb2"${bad.length?'':' class="main"'}>Choose cards</button></div></section>`;
+  if(bad.length) $('#fr').onclick=()=>start(bad); $('#fb2').onclick=intro; };
+ intro();
+}
+
 const SIM={
  molten:{n:'Molten lead(II) bromide',c:['Lead forms','Pb^{2+} + 2e^{−} → Pb'],a:['Bromine forms','2Br^{−} → Br_{2} + 2e^{−}'],t:'There are only two kinds of ion, so there is only one possible product at each electrode.'},
  solid:{n:'Solid lead(II) bromide',c:['Nothing forms',''],a:['Nothing forms',''],t:'The ions are in fixed positions in the lattice. They cannot move, so no current flows and the bulb stays off.'},
@@ -206,10 +253,11 @@ const seen={}; let here='';
 function route(){
  cells.forEach(c=>c.stop()); cells=[]; spy=null;
  const h=location.hash.slice(1), m=h.match(/^(.+)-(learn|recap|test)$/), s=m&&ready.find(x=>x.id===m[1]), e=h.startsWith('emergency-')&&stops.find(x=>'emergency-'+x.id===h);
+ const x=h.startsWith('facts-')&&FACTS.find(y=>h==='facts-'+y.id+'-learn'||h==='facts-'+y.id+'-test');
  const sec=s?s.sec.n:e?sub(e.from[0][0]).sec.n:''; if(sec) app.dataset.sec=sec; else delete app.dataset.sec;
  $$('#top nav a').forEach(a=>a.removeAttribute('aria-current')); const nav=n=>$('#nav-'+n).setAttribute('aria-current','page');
- if(s) topic(s,m[2]); else if(e){ nav('emergency'); stop(e); } else if(h==='emergency'){ nav('emergency'); emergency(); } else if(h==='checklist'){ nav('checklist'); checklist(); } else { nav('map'); map(); }
- document.title=(s?s.name:e?e.name:h==='emergency'?'Emergency course':h==='checklist'?'Specification':'Chemistry 4CH1 revision')+(s||e||h==='emergency'||h==='checklist'?' · Chemistry 4CH1':'');
+ if(s) topic(s,m[2]); else if(x) factPage(x,m[2]); else if(e){ nav('emergency'); stop(e); } else if(h==='emergency'){ nav('emergency'); emergency(); } else if(h==='checklist'){ nav('checklist'); checklist(); } else { nav('map'); map(); }
+ document.title=(s?s.name:x?x.name:e?e.name:h==='emergency'?'Emergency course':h==='checklist'?'Specification':'Chemistry 4CH1 revision')+(s||x||e||h==='emergency'||h==='checklist'?' · Chemistry 4CH1':'');
  here=h;
 }
 // Light or dark: follows the device until the button is used, then remembers the choice.
