@@ -12,7 +12,7 @@ Three words decide the marks: **pair**, **shared** and **nuclei** (plural, not �
 
 ## diagrams | Dot-and-cross diagrams | 1.46
 # Dot-and-cross diagrams
-Show **outer shells only**. Put shared pairs in the overlap and remember the non-bonding pairs.
+Show **outer shells only**. Put the shared pairs where the shells overlap. Then add the **non-bonding pairs**, which are the outer electrons that are not shared.
 @cov H2 Cl2 HCl O2 N2
 @cov H2O NH3 CO2
 @cov CH4 C2H6 C2H4 CH3Cl
@@ -32,7 +32,7 @@ Substances such as Cl_2, CO_2, H_2O and CH_4 are made of small, separate molecul
 M. **Structure:** it is **simple molecular**
 M. **Bonding:** with **weak intermolecular forces** (weak forces between the molecules)
 M. **Energy:** so **little energy** is needed to overcome them.
-**What loses all the marks:** saying that covalent bonds break. When water boils you get steam, which is still H_2O. “Weak forces between the bonds” also scores nothing.
+**What loses all the marks:** saying that covalent bonds break. They do not: when water boils you get steam, which is still H_2O. “Weak forces between the bonds” also scores nothing.
 @src m1c23 r1c23 m1cr25 r1cr24
 !!!
 ### Bigger molecules, higher boiling points
@@ -47,7 +47,7 @@ Here every atom is joined to others by covalent bonds, in a huge network with no
 M. **Structure:** it is a **giant covalent** structure
 M. **Bonding:** with **many strong covalent bonds**
 M. **Energy:** which need a **lot of energy to break**.
-Here the covalent bonds really do **break**. Never mention intermolecular forces.
+When a giant covalent substance melts, its covalent bonds really do **break**. Never mention intermolecular forces here, because there are no separate molecules.
 @src r1c25 m1cr25
 !!!
 | | Diamond | Graphite | C_{60} fullerene |
@@ -57,12 +57,14 @@ Here the covalent bonds really do **break**. Never mention intermolecular forces
 | Conducts? | No: no delocalised electrons | **Yes: delocalised electrons free to move** | No: electrons cannot move **between** molecules |
 ~ Diamond is used in cutting tools. Graphite is used in pencils, as a lubricant and for electrodes.
 !!! How to answer the two graphite questions
-**Why does graphite conduct?** It has **delocalised electrons** that are **free to move** through the structure. You need both parts. Saying ions move loses both marks.
+**Why does graphite conduct?** It has **delocalised electrons** that are **free to move** through the structure. You need both parts. If you say that ions move, you lose both marks.
 **Why is graphite soft?** It has **layers** with **weak forces between them**, so the **layers slide** over each other.
-**Two traps:** write “each carbon is bonded to three others”, not “three covalent bonds”, which sounds like a triple bond. Write “weak forces between layers”, not “intermolecular forces”, because graphite has no molecules.
+**Two phrases to avoid:**
+- “Three covalent bonds”, because it sounds like a triple bond. Write “each carbon is bonded to **three others**”.
+- “Intermolecular forces”, because graphite has no molecules. Write “weak forces **between layers**”.
 @src r1c25 r1cr23 r1cr24 r2c25
 !!!
-~ Silicon dioxide (sand) is another giant covalent structure. Each silicon is bonded to four oxygen atoms. It appears in exam questions as an unfamiliar example, and the answer has the same three points.
+~ Silicon dioxide (sand) is another giant covalent structure. Each silicon is bonded to four oxygen atoms. It may appear in an exam question as an unfamiliar example. Use the same three points in your answer.
 
 ## conduct | Conducting electricity | 1.51
 # Do covalent substances conduct?

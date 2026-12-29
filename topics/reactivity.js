@@ -9,7 +9,7 @@ Learn this order, from most to least reactive:
 ## water-acid | With water and acids | 2.15
 # Reactions with water and dilute acids
 | Metal | Cold water | Dilute hydrochloric or sulfuric acid |
-| Potassium, sodium, lithium | Fizz vigorously: hydroxide + hydrogen | Explosive: too dangerous to try |
+| Potassium, sodium, lithium | Fizz vigorously and form a hydroxide and hydrogen | Explosive: too dangerous to try |
 | Calcium | Steady fizzing | Vigorous |
 | Magnesium | Very slow | Fast fizzing |
 | Zinc | No visible reaction | Steady fizzing |
@@ -29,10 +29,10 @@ Zn(s) + CuSO_4(aq) → ZnSO_4(aq) + Cu(s)
 **What you see:** the zinc gets coated in a **pink-brown solid**, and the **blue solution fades** to colourless.
 ### With metal oxides
 Fe_2O_3 + 2Al → 2Fe + Al_2O_3
-Aluminium is more reactive than iron, so it takes the oxygen. This gives out so much heat that the iron melts. It is used to join railway tracks.
+Aluminium is more reactive than iron, so it takes the oxygen. This is called the **thermite reaction**. It gives out so much heat that the iron melts, so it is used to join railway tracks.
 If nothing happens, the metal you added is **less** reactive than the one in the compound.
 !!! How to answer: “Why does no reaction occur?” or “Why does it react?”
-Make a **comparison** and name both metals: “**Iron is less reactive than magnesium**”. “Iron is unreactive” does not score. In reactions with oxides, say iron is **displaced**. “Snatches the oxygen” is not enough.
+Make a **comparison** and name both metals: “**Iron is less reactive than magnesium**”. “Iron is unreactive” does not score, because it is not a comparison. In a reaction with an oxide, say that one metal **displaces** the other. Phrases such as “snatches the oxygen” are not enough.
 @src m1c23 r1c23 m1c24 r1cr23
 !!!
 
@@ -41,6 +41,7 @@ Make a **comparison** and name both metals: “**Iron is less reactive than magn
 | | In terms of oxygen | In terms of electrons |
 | Oxidation | Gain of oxygen | **Loss** of electrons |
 | Reduction | Loss of oxygen | **Gain** of electrons |
+Remember **OIL RIG**: Oxidation Is Loss, Reduction Is Gain (of electrons).
 - **Redox:** oxidation and reduction happening in the same reaction.
 - **Oxidising agent:** oxidises something else, and is itself **reduced**.
 - **Reducing agent:** reduces something else, and is itself **oxidised**.
@@ -73,7 +74,11 @@ Blocks of a **more reactive metal**, such as zinc or magnesium, are **attached**
 !!! How to answer: “Explain how zinc protects the iron”
 M. Zinc is **more reactive** than iron
 M. so zinc is **oxidised (corrodes) in place of** the iron, because it loses electrons more easily.
-**What loses marks:** “zinc rusts”, forgetting to say the block must be **attached** to the iron, or explaining a **barrier** when the question is about sacrificial protection. For paint, say what it keeps out. “It coats the iron” repeats the question.
+**What loses marks:**
+- Writing “zinc rusts”. Only iron and steel rust.
+- Not saying that a block of metal must be **attached** to the iron.
+- Describing a **barrier** when the question is about sacrificial protection.
+- Writing only “it coats the iron” when asked about paint. Say that it keeps out **oxygen and water**.
 @src m1cr25 r1cr23 r2c24 m2c25n
 !!!
 
@@ -89,7 +94,7 @@ M. so zinc is **oxidised (corrodes) in place of** the iron, because it loses ele
 - **Keep the same:** volume, concentration and temperature of the acid, and the size of the metal pieces.
 - **To measure it:** collect the hydrogen in a gas syringe and compare volumes after the same time.
 !!! Test for hydrogen
-Describe the **method and the result**: “hold a **lit splint** at the mouth of the tube; it burns with a **squeaky pop**”. The pop alone scores nothing, and a glowing splint is rejected.
+Describe the **method and the result**: “hold a **lit splint** at the mouth of the tube; it burns with a **squeaky pop**”. If you write only “squeaky pop”, you score nothing. A glowing splint is wrong, because that is the test for oxygen.
 @src r1c23 m1c23 r2cr23
 !!!
 `,recap:`

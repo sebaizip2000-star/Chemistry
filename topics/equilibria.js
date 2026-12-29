@@ -13,8 +13,8 @@ The forward reaction (**dehydration**) is endothermic, so the backward reaction 
 NH_4Cl(s) ⇌ NH_3(g) + HCl(g)
 - **Heat** it at the bottom of a test tube: the **white solid** breaks down into two **colourless gases**.
 - At the **cooler top** of the tube, the gases react to form **white solid** again.
-!!! Not sublimation
-The solid seems to move up the tube, but it is **chemically changed** and then re-formed. Name **both** gases: ammonia and hydrogen chloride.
+!!! This is not sublimation
+The solid seems to move up the tube, but it has broken down into two gases and then formed again. That is a **chemical change**. Name **both** gases: ammonia and hydrogen chloride.
 !!!
 
 ## dynamic | Dynamic equilibrium | 3.19C, 3.20C
@@ -24,7 +24,8 @@ In a **sealed container** nothing can escape, so a reversible reaction reaches *
 !!! The two features of dynamic equilibrium
 M. The **forward and backward reactions happen at the same rate**
 M. The **concentrations** of reactants and products **stay constant**.
-**Constant does not mean equal.** “The concentrations are the same” loses the mark. It is **dynamic** because both reactions are **still going**.
+**Constant does not mean equal.** The concentrations stop changing, but there may be much more of one substance than another. “The concentrations are the same” loses the mark.
+It is called **dynamic** because both reactions are **still going**.
 @src r2cr23
 !!!
 @plot Rates of the two reactions after the reactants are mixed <<
@@ -34,12 +35,13 @@ At first the forward reaction is faster. It slows as the reactants are used up, 
 
 ## catalyst | Effect of a catalyst | 3.21C
 # A catalyst does not move the equilibrium
+The **position of equilibrium** describes how much product there is compared with reactants. If the position moves to the right, there is more product, so the **yield** is higher. If it moves to the left, there is less.
 A catalyst speeds up the **forward and backward reactions equally**. The **position of equilibrium does not change**, so the yield is the same. Equilibrium is simply **reached faster**.
 @src r2cr24 r2c23
 
 ## conditions | Temperature and pressure | 3.22C
 # Moving the position of equilibrium
-When you change the conditions, the equilibrium moves to **oppose the change**.
+When you change the conditions, the equilibrium moves to **oppose the change**. For example, if you heat the mixture, it moves in the direction that takes heat in.
 | Change | Equilibrium moves | 
 | **Increase** temperature | In the **endothermic** direction |
 | **Decrease** temperature | In the **exothermic** direction |
@@ -53,7 +55,7 @@ If **both sides have the same number of moles of gas**, pressure has **no effect
 !!! How to answer: “Explain the effect of increasing the temperature on the yield”
 M. The yield **decreases** (the equilibrium moves left)
 M. because the **forward reaction is exothermic**, so the equilibrium moves in the endothermic direction.
-**For pressure:** give the direction, then “because there are **fewer moles of gas** on the right”. Count the moles for this equation.
+**For pressure:** give the direction, then “because there are **fewer moles of gas** on the right”. Count the moles of gas in the equation you are given.
 **What loses marks:**
 - Writing “Le Chatelier's principle” with no explanation.
 - Talking about **rate** when the question is about **yield** or **position**.
@@ -61,7 +63,7 @@ M. because the **forward reaction is exothermic**, so the equilibrium moves in t
 - Saying “fewer moles” and leaving out **gas**.
 @src r2c23 r2cr23 r2cr24 r2c25
 !!!
-**If you are asked about rate as well:** higher temperature and higher pressure both make the reactions **faster**, whatever happens to the yield.
+**If you are asked about rate as well:** a higher temperature and a higher pressure both make the reactions **faster**. This is true whatever happens to the yield.
 `,recap:`
 # Reversible reactions
 - Symbol: [[⇌]].

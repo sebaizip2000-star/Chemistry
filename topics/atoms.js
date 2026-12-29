@@ -26,23 +26,24 @@ An atom has **no overall charge** because it has **equal numbers of protons and 
 - **Mass number** = number of **protons + neutrons**.
 - Number of neutrons = mass number − atomic number.
 **Example:** _{53}^{127}I has 53 protons, 53 electrons and 127 − 53 = **74 neutrons**.
-For an ion, change the electrons only. Mg^2+ (atomic number 12) has 12 protons and 10 electrons.
+When an atom becomes an ion, only the number of **electrons** changes. Magnesium has atomic number 12. Mg^2+ has lost two electrons, so it has 12 protons and 10 electrons.
 **Isotopes** are atoms of the same element with the **same number of protons** but **different numbers of neutrons**. For example, chlorine has ^{35}Cl (18 neutrons) and ^{37}Cl (20 neutrons).
 Isotopes have the **same chemical properties**, because they have the same number of electrons, in the same arrangement.
-**Relative atomic mass (A_{r})** is the average mass of an atom of an element, taking into account the abundance of each isotope, compared with 1/12 of the mass of an atom of carbon-12.
+**Relative atomic mass (A_{r})** is the **average mass** of an atom of an element, compared with **1/12 of the mass of an atom of carbon-12**. The average takes into account how common each isotope is. This is called its **abundance**.
 !!! How to answer: “Explain what isotopes are” (2 marks)
 M. Atoms with the **same number of protons**
 M. but **different numbers of neutrons**.
-If the question says “in terms of sub-atomic particles”, do not write about atomic number and mass number. That lost marks in 2024 and 2025.
+If the question says “in terms of sub-atomic particles”, you must write about protons and neutrons. Answers that used “atomic number” and “mass number” lost marks in 2024 and 2025.
 @src r2c25 r2cr24 m1cr25
 !!!
 
 ## ar | Calculating Ar | 1.17
 # Calculating relative atomic mass
+Most elements are a mixture of isotopes, so you need an average that counts the common isotopes more than the rare ones.
 **A_{r} = total of (mass number × abundance) ÷ total abundance**
 **Example:** bromine is 52.8% bromine-79 and 47.2% bromine-81.
 A_{r} = (79 × 52.8 + 81 × 47.2) ÷ 100 = 7994.4 ÷ 100 = **79.9** (to 3 significant figures)
-- If the abundances are percentages, divide by 100. If they are a ratio such as 3 : 1, divide by the total, which is 4.
+- If the abundances are percentages, the total is 100. If they are a ratio such as 3 : 1, the total is 4.
 - Check that your answer lies **between** the mass numbers and is nearer the more common isotope.
 - Give the answer to the number of significant figures or decimal places asked for. Rounding 79.9 to 80 lost a mark.
 @src r1c23 m1c23

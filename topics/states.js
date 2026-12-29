@@ -12,7 +12,7 @@ Everything is made of tiny particles. The three states differ in how the particl
 M. They are **far apart**
 M. in a **random arrangement**
 M. and **move freely** in all directions, with **high energy**.
-**What loses marks:** saying particles in a liquid are just “close”. Compare: “closer than in a gas”. Drawings of a liquid lose the mark if they look like a regular lattice.
+**What loses marks:** describing the particles in a liquid as just “close”. Make a comparison, such as “closer together than in a gas”. If you draw a liquid, place the particles randomly. Neat rows look like a solid and lose the mark.
 @src m1cr25 r1cr23
 !!!
 
@@ -26,19 +26,20 @@ M. and **move freely** in all directions, with **high energy**.
 | Solid to gas | Sublimation | Heat it |
 When you **heat** a substance, the particles gain energy and move more. When they have enough energy to overcome the forces between them, the state changes. When you **cool** it, the particles lose energy, move more slowly, and the forces pull them together again.
 ~ Evaporation happens only at the surface and at any temperature. Boiling happens throughout the liquid at one temperature, the boiling point.
-~ The temperature stays constant while a pure substance melts or boils, because the energy goes into overcoming forces and not into making particles move faster.
+~ The temperature stays constant while a pure substance melts or boils. The energy is being used to overcome the forces between particles, not to make them move faster.
 
 ## diffusion | Dilution and diffusion | 1.3
 # Dilution and diffusion
 **Diffusion** is the spreading of particles from where there are many to where there are few, because they move randomly. It happens in gases and liquids.
 @anim diffusion
 ### Experiments to know
-- **Bromine in gas jars:** a jar of brown bromine gas is placed with a jar of air. The brown colour spreads until both jars look the same. Bromine and air particles have moved randomly and mixed.
+- **Bromine in gas jars:** an open jar of brown bromine gas is placed against an open jar of air. The brown colour spreads until both jars look the same, because the bromine and air particles move randomly and mix.
 - **Ammonia and hydrogen chloride:** cotton wool soaked in each solution is put at opposite ends of a glass tube. A white ring of ammonium chloride forms where the gases meet. It is nearer the hydrogen chloride end, because ammonia particles are lighter and move faster.
 - **Potassium manganate(VII) in water:** the purple crystal dissolves and the colour slowly spreads through all of the water. This is slower than in gases, because liquid particles move more slowly and keep colliding.
 - **Dilution:** add water to a coloured solution again and again and the colour gets paler. The same number of coloured particles is spread through more water. It still has some colour after many dilutions, which shows there is a huge number of very small particles.
 !!! How to answer: “Why does it happen faster when warmer?”
-Say the particles have **more energy** (or **move faster**), so they spread out in **less time**. If asked to name the two processes when a crystal colours water, give **dissolving** and **diffusion**.
+Say the particles have **more energy** (or **move faster**), so they spread out in **less time**.
+When a coloured crystal is left in water, two things happen: **dissolving**, then **diffusion**. You may be asked to name both.
 @src m1cr25
 !!!
 
@@ -49,8 +50,9 @@ Say the particles have **more energy** (or **move faster**), so they spread out 
 | Solvent | The liquid it dissolves in |
 | Solution | The mixture formed when a solute dissolves in a solvent |
 | Saturated solution | A solution in which no more solute can dissolve at that temperature |
-!!! Watch out
-In “saturated solution”, saturated has nothing to do with single and double bonds. Examiners saw candidates give the organic chemistry meaning, or swap solute and solvent.
+!!! Two words that get mixed up
+- **Saturated** has a different meaning in organic chemistry, where it is about single bonds. In this topic it means that no more solute can dissolve.
+- Do not swap **solute** and **solvent**. The solute is what dissolves.
 @src r2cr25
 !!!
 
@@ -62,15 +64,16 @@ In “saturated solution”, saturated has nothing to do with single and double 
 @plot Solubility curves for two salts <<
 {"xl":"Temperature in °C","yl":"Solubility in g per 100 g of water","x":[0,100],"y":[0,250],"xt":[0,20,40,60,80,100],"yt":[0,50,100,150,200,250],"lines":[{"p":[[0,13],[20,32],[40,64],[60,110],[80,169],[100,246]],"t":"potassium nitrate","at":[36,140]},{"p":[[0,36],[20,36],[40,37],[60,37],[80,38],[100,39]],"t":"sodium chloride","at":[62,52]}]}
 >>
-For most solids, solubility **increases** as temperature increases. A steep curve means it changes a lot. Where two curves cross, the solubilities are equal.
+For most solids, solubility **increases** as temperature increases. A steep curve means that the solubility changes a lot with temperature. Where two curves cross, both substances have the same solubility at that temperature.
 ### How much crystallises?
-A saturated solution of potassium nitrate in 100 g of water is cooled from 60 °C to 20 °C.
+When a hot saturated solution cools, less solid can stay dissolved. The extra solid comes out as crystals.
+**Example:** a saturated solution of potassium nitrate in 100 g of water is cooled from 60 °C to 20 °C.
 1. Read the solubility at 60 °C: 110 g.
 2. Read the solubility at 20 °C: 32 g.
 3. Subtract: 110 − 32 = **78 g** of crystals form.
-4. For a different mass of water, scale it. In 50 g of water, half as much forms: 39 g.
+4. If there is a different mass of water, scale the answer. With 50 g of water, half as much forms: 39 g.
 !!! How to keep the graph marks
-Plot with small crosses, draw a **smooth curve** (not dot to dot), label each curve, and **show lines on the graph** where you read values. Leaving out the working lines cost at least two marks in June 2024.
+Plot with small crosses, and join them with a **smooth curve**, not dot to dot. Label each curve. When you read a value, **draw the lines on the graph** to show how you got it. Leaving these lines out cost at least two marks in June 2024.
 @src r2c24
 !!!
 
@@ -80,9 +83,9 @@ Plot with small crosses, draw a **smooth curve** (not dot to dot), label each cu
 1. Add the solid to water in a boiling tube, stirring, until **no more dissolves** and some solid is left over. The solution is now saturated.
 2. Keep it in a water bath at the chosen temperature. Measure the temperature of the solution.
 3. Weigh an empty evaporating basin.
-4. Pour some of the **solution only** into the basin, leaving the undissolved solid behind. Weigh again.
+4. Pour some of the solution into the basin, but **leave the undissolved solid behind**. Weigh the basin again.
 5. Heat gently to evaporate all of the water.
-6. Weigh, heat again and reweigh until the **mass is constant**.
+6. Weigh the basin, heat it again and reweigh it. Repeat until the **mass is constant**.
 ### Working it out
 | Measurement | Mass in g |
 | Empty basin | 52.40 |

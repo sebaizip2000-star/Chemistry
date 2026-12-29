@@ -16,7 +16,7 @@ H-C-C-O-C-C-H
   |     | |
   H     H H
 >>
-The –OH of the acid and the H from the alcohol's –OH join to make **water**. The two parts link through an oxygen atom.
+The acid loses its –OH and the alcohol loses the H from its –OH. These join to make **water**. The rest of the two molecules link together through an oxygen atom.
 
 ## name | Naming any ester | 4.41C
 # Working out any ester
@@ -39,7 +39,7 @@ H-C-C-C-O-C-H
 !!! What loses marks
 - Swapping the two halves. The part **with the C=O** is always the acid.
 - Losing or adding a carbon when joining. Count the carbons before and after.
-- Giving the ester group with extra atoms. It is just **–COO–**.
+- Adding extra atoms when asked for the ester group. It is just **–COO–**.
 @src r2cr23 r2cr25 r2c25
 !!!
 

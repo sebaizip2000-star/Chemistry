@@ -63,7 +63,7 @@ H-C-C-H
   | |
   H H
 >>
-There is **one product** and no HBr. The product has **no double bond**, and the two bromine atoms are on **different** carbons. It is a **dibromoalkane**. No ultraviolet radiation is needed.
+There is only **one product**, called a **dibromoalkane**. It has **no double bond**, and its two bromine atoms are on **different** carbons. No HBr forms, and no ultraviolet radiation is needed.
 @src r1c25
 ~ Alkenes also add hydrogen (nickel catalyst) to make alkanes, and steam to make [alcohols](#alcohols-learn).
 

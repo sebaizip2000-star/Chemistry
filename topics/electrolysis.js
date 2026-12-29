@@ -49,7 +49,7 @@ TOPICS.electrolysis={
 
  {id:'molten',nav:'Molten compounds',spec:['1.58C'],html:`
   <h2>Molten compounds: you get the two elements</h2>
-  <p>A molten salt contains only two kinds of ion, so there is only one possible product at each electrode: the <b>metal at the negative electrode</b> and the <b>non-metal at the positive electrode</b>.</p>
+  <p>A molten salt contains only two kinds of ion, so there is only one possible product at each electrode. The <b>metal</b> forms at the <b>negative</b> electrode and the <b>non-metal</b> forms at the <b>positive</b> electrode.</p>
   <h3>The example to know: molten lead(II) bromide</h3>
   <div class="scroll"><table class="stack"><thead><tr><th>Electrode</th><th>What happens</th><th>Half-equation</th><th>What you see</th></tr></thead><tbody>
    <tr><td>Negative (cathode)</td><td>Lead ions gain electrons: reduction</td><td class="eqn">Pb^{2+} + 2e^{−} → Pb</td><td>Silvery-grey molten lead, sinking to the bottom</td></tr>
@@ -59,7 +59,7 @@ TOPICS.electrolysis={
 
  {id:'solutions',nav:'Solutions',spec:['1.58C'],html:`
   <h2>Solutions: water joins in</h2>
-  <p>A few water molecules split into ions: H_{2}O ⇌ H^{+} + OH^{−}. So a solution of a salt contains <b>four</b> kinds of ion, two from the salt and two from water. Both positive ions are attracted to the negative electrode, but only one kind is discharged. These rules tell you which.</p>
+  <p>A few water molecules split into ions: H_{2}O ⇌ H^{+} + OH^{−}. So a solution of a salt contains <b>four</b> kinds of ion, two from the salt and two from water. Both positive ions are attracted to the negative electrode, but only one kind is <b>discharged</b>, which means turned into atoms or molecules. The same happens with the negative ions at the positive electrode. These rules tell you which ion is discharged.</p>
   <div class="rules">
    <div class="neg"><h3>At the negative electrode</h3><p class="q">Is the metal more reactive than hydrogen?</p><p><b>Yes</b> (potassium, sodium, calcium, magnesium, aluminium, zinc, iron): you get <b>hydrogen</b>.</p><p><b>No</b> (copper, silver): you get the <b>metal</b>.</p></div>
    <div class="pos"><h3>At the positive electrode</h3><p class="q">Is there a chloride, bromide or iodide ion?</p><p><b>Yes:</b> you get the <b>halogen</b>.</p><p><b>No</b> (sulfate or nitrate): you get <b>oxygen</b>, and water is formed too.</p></div>
@@ -90,7 +90,7 @@ TOPICS.electrolysis={
    <h5>“Why is hydrogen formed and not sodium?” (1 mark)</h5>
    <p>Write “<b>hydrogen is less reactive than sodium</b>”. Do not write “because H^{+} is attracted to the negative electrode”: Na^{+} is attracted too.</p>
    <h5>“What colour is the indicator, and why?” (2 marks)</h5>
-   <p>Give the colour, then name the ion. In sodium chloride solution H^{+} is used up, so OH^{−} is left and the indicator goes <b>blue or purple</b>. Where OH^{−} is discharged at the positive electrode, the OH^{−} concentration falls and H^{+} is left, so it goes <b>red</b> there. “It is acidic” on its own was too vague.</p>
+   <p>Give the colour, then name the ion. In sodium chloride solution H^{+} is used up, so OH^{−} is left and the indicator goes <b>blue or purple</b>. In a sulfate solution, OH^{−} is used up at the positive electrode, so H^{+} is left and the indicator goes <b>red</b> there. Writing only “it is acidic” was too vague.</p>
    ${from('m2306','r2306','m2406R','r2406R','m2606','r2606')}`)}`},
 
  {id:'half-equations',nav:'Half-equations',spec:['1.59C'],html:`
@@ -123,7 +123,7 @@ TOPICS.electrolysis={
   <div class="scroll"><table class="stack"><thead><tr><th>Product</th><th>Test</th><th>Positive result</th></tr></thead><tbody>
    <tr><td>Hydrogen</td><td>Lit splint</td><td>Burns with a squeaky pop</td></tr><tr><td>Oxygen</td><td><b>Glowing</b> splint</td><td>Relights</td></tr><tr><td>Chlorine</td><td>Damp litmus paper</td><td>Bleached white (blue litmus turns red first)</td></tr><tr><td>Copper</td><td>Look at the electrode</td><td>Pink-brown <b>solid</b> coating</td></tr></tbody></table></div>
   <h3>Why it is done this way</h3>
-  <ul><li><b>Why d.c.?</b> Each electrode has to keep the same charge, so the same product forms there all the time.</li><li><b>Why inert electrodes?</b> So the electrodes do not react with the solution or the products.</li><li class="extra"><b>Why might the oxygen volume be lower than expected?</b> Some oxygen dissolves in the water, and some can react with the graphite.</li><li><b>Safety:</b> chlorine is toxic, so work in a well-ventilated room, make only a little, and switch off as soon as you notice it. Hydrogen is flammable. Wear eye protection. Do not let the electrodes touch, because that makes a short circuit.</li></ul>
+  <ul><li><b>Why d.c.?</b> Each electrode has to keep the same charge, so the same product forms there all the time.</li><li><b>Why inert electrodes?</b> So the electrodes do not react with the solution or the products.</li><li class="extra"><b>Why might the oxygen volume be lower than expected?</b> Some oxygen dissolves in the water, and some can react with the graphite.</li><li><b>Safety:</b> chlorine is toxic, so work in a well-ventilated room and make only a little. Switch off as soon as you notice it. Hydrogen is flammable, so keep flames away until you test it. Wear eye protection, and do not let the electrodes touch, because that makes a short circuit.</li></ul>
   ${exam('Wording that matters',`<ul><li>For oxygen write “<b>relights a glowing splint</b>”. A “lit splint” is the hydrogen test, and candidates lost the mark for it.</li><li>For copper, a colour alone is not enough. Say it is a <b>solid</b>, <b>coating</b> or <b>deposit</b>. “Precipitate” was rejected.</li></ul>${from('m2306','r2306')}`)}`},
 
  {id:'summary',nav:'All four side by side',spec:['1.58C'],html:`
@@ -133,7 +133,7 @@ TOPICS.electrolysis={
    <tr><td><b>Sodium chloride solution</b></td><td>Hydrogen</td><td>Chlorine</td><td>Sodium hydroxide (alkaline)</td></tr>
    <tr><td><b>Dilute sulfuric acid</b></td><td>Hydrogen, 2 volumes</td><td>Oxygen, 1 volume</td><td>Sulfuric acid, more concentrated</td></tr>
    <tr><td><b>Copper(II) sulfate solution</b></td><td>Copper</td><td>Oxygen</td><td>Sulfuric acid (acidic)</td></tr></tbody></table></div>
-  <p>For any other compound, ask first: <b>molten or solution?</b> Molten sodium chloride gives sodium, but sodium chloride solution gives hydrogen. One examiner report shows an answer on extracting sodium losing its mark for adding “in an aqueous solution”.</p>
+  <p>For any other compound, ask first: <b>molten or solution?</b> Molten sodium chloride gives sodium, but sodium chloride solution gives hydrogen. In one exam, an answer about extracting sodium lost its mark because it added “in an aqueous solution”.</p>
   ${from('r2406R')}`}
  ],
 

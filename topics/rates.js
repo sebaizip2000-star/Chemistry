@@ -21,10 +21,10 @@ M. so there are **more successful collisions per second**.
 @src r1c23 r2c25 m1c24
 !!!
 !!! What loses marks
-- “More collisions” with no mention of **time**. Say **more frequent**, or **per second**.
-- “More **chance** of a collision”.
-- For concentration, surface area or pressure, saying the particles have **more energy**. Only **temperature** does that.
-- “More particles” for concentration, without “**in the same volume**”.
+- Writing “more collisions” with no mention of **time**. Say **more frequent** collisions, or more collisions **per second**.
+- Writing “more **chance** of a collision”.
+- Saying the particles have **more energy** when the question is about concentration, surface area or pressure. Only **temperature** changes their energy.
+- For concentration, writing “more particles” without “**in the same volume**”.
 @src m1c24 m1cr25 r1c23 r2c25
 !!!
 
@@ -32,8 +32,8 @@ M. so there are **more successful collisions per second**.
 # Catalysts
 A **catalyst** is a substance that **increases the rate** of a reaction and is **chemically unchanged** at the end.
 **How it works:** it provides an **alternative pathway** (route) with a **lower activation energy**. More of the collisions then have enough energy to be successful.
-Give **both** halves: “alternative pathway” **and** “lower activation energy”.
-It does not give the particles more energy. It is **not used up**, so only a small amount is needed.
+In the exam, give **both** halves: “alternative pathway” **and** “lower activation energy”.
+A catalyst does not give the particles more energy. It is **not used up**, so only a small amount is needed.
 @src r1cr24 m1c23 r1cr23
 
 ## profiles | Reaction profiles | 3.14C
@@ -58,7 +58,7 @@ Both arrows **start at the reactants level**. A common error is to draw E_{a} fr
 | Disappearing cross | The mixture turns cloudy | Time until the cross can't be seen |
 @fig syringe
 @fig mass
-The mass falls because **carbon dioxide gas escapes**. The **cotton wool** lets the gas out, but stops acid **spray** escaping.
+When you use a balance, the mass falls because **carbon dioxide gas escapes**. The **cotton wool** lets the gas out, but stops acid **spray** escaping.
 ### Reading the graph
 @plot Marble chips with the same volume and concentration of excess acid <<
 {"xl":"Time in s","yl":"Volume of gas in cm³","x":[0,180],"y":[0,100],"xt":[0,30,60,90,120,150,180],"yt":[0,20,40,60,80,100],"lines":[{"p":[[0,0],[15,40],[30,61],[45,72],[60,78],[80,80],[180,80]],"t":"small chips","at":[34,86]},{"p":[[0,0],[30,32],[60,54],[90,68],[120,76],[150,80],[180,80]],"t":"large chips","at":[78,54]}]}
@@ -70,7 +70,7 @@ M. **Flat** when the reaction has **stopped**, because **one reactant has been u
 @src m1cr25 m1c24 r1cr24
 !!!
 - **Steeper curve = faster.** Both curves finish at the **same height**, because the same amount of reactant was used.
-- Half the amount of the limiting reactant gives **half the final volume**.
+- If you halve the amount of the reactant that runs out, you get **half the final volume** of gas.
 - **Rate at one moment:** draw a **tangent** to the curve and find its **gradient**. Give the units, such as cm³/s.
 ~ The disappearing cross reaction is sodium thiosulfate with hydrochloric acid: Na_2S_2O_3 + 2HCl → 2NaCl + H_2O + SO_2 + S. The solid sulfur makes it cloudy. For this method, rate is proportional to 1 ÷ time.
 
@@ -86,7 +86,7 @@ CaCO_3(s) + 2HCl(aq) → CaCl_2(aq) + H_2O(l) + CO_2(g)
 ### Concentration
 Use the same method, but change only the **concentration** of the acid. Keep the **size and mass of chips**, the volume of acid and the temperature the same.
 **Results:** smaller chips and more concentrated acid both give a faster reaction.
-A source of error: some gas escapes before the bung goes in.
+**Source of error:** some gas escapes before you can put the bung in.
 
 ## peroxide | Practical: hydrogen peroxide | 3.16
 # Required practical: catalysts for hydrogen peroxide

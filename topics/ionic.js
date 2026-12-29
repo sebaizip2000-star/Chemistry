@@ -16,22 +16,32 @@ Give the **numbers** of atoms and electrons. Never write that electrons are “s
 
 ## charges | Charges to learn | 1.38
 # The charges to learn
-**From the group:** Group 1 is 1+, Group 2 is 2+, Group 3 is 3+, Group 5 is 3−, Group 6 is 2−, Group 7 is 1−.
-| Learn these positive ions | | Learn these negative ions | |
-| Silver | Ag^+ | Hydroxide | OH^- |
-| Copper(II) | Cu^2+ | Nitrate | NO_3^- |
-| Iron(II) | Fe^2+ | Carbonate | CO_3^2- |
-| Iron(III) | Fe^3+ | Sulfate | SO_4^2- |
-| Lead(II) | Pb^2+ | | |
-| Zinc | Zn^2+ | | |
-| Hydrogen | H^+ | | |
-| Ammonium | NH_4^+ | | |
-The most common slip is nitrate. It is NO_3^-, with a charge of **1−**.
+For many ions, the group number tells you the charge:
+| Group | 1 | 2 | 3 | 5 | 6 | 7 |
+| Charge | 1+ | 2+ | 3+ | 3− | 2− | 1− |
+You have to learn the others:
+| Positive ion | Formula |
+| Silver | Ag^+ |
+| Copper(II) | Cu^2+ |
+| Iron(II) | Fe^2+ |
+| Iron(III) | Fe^3+ |
+| Lead(II) | Pb^2+ |
+| Zinc | Zn^2+ |
+| Hydrogen | H^+ |
+| Ammonium | NH_4^+ |
+
+| Negative ion | Formula |
+| Hydroxide | OH^- |
+| Nitrate | NO_3^- |
+| Carbonate | CO_3^2- |
+| Sulfate | SO_4^2- |
+The one people most often get wrong is nitrate. Its charge is **1−**, not 2− or 3−.
+Test yourself on these with the [Ions flashcards](#facts-ions-test).
 @src r1cr23
 
 ## formulae | Writing formulae | 1.39
 # Writing formulae
-The total positive charge must **balance** the total negative charge.
+The total positive charge must **balance** the total negative charge. In sodium sulfide, one S^2- ion needs two Na^+ ions, so the formula is Na_2S.
 | Compound | Ions | Formula |
 | Magnesium chloride | Mg^2+ and Cl^- | MgCl_2 |
 | Sodium sulfide | Na^+ and S^2- | Na_2S |
@@ -39,9 +49,10 @@ The total positive charge must **balance** the total negative charge.
 | Calcium hydroxide | Ca^2+ and OH^- | Ca(OH)_2 |
 | Ammonium sulfate | NH_4^+ and SO_4^2- | (NH_4)_2SO_4 |
 | Iron(III) nitrate | Fe^3+ and NO_3^- | Fe(NO_3)_3 |
-Use **brackets** when you need more than one of an ion that has several atoms.
+Use **brackets** when you need more than one of an ion that contains several atoms, such as OH^- or NO_3^-.
 !!! What loses marks
-Missing the brackets or the 2 in (NH_4)_2SO_4, and writing NaS for sodium sulfide. Only about half of candidates got Na_2S right in June 2023.
+- Leaving out the brackets or the 2 in (NH_4)_2SO_4.
+- Writing NaS for sodium sulfide. Only about half of candidates got Na_2S right in June 2023.
 @src r2c23 r1cr24
 !!!
 
@@ -49,11 +60,12 @@ Missing the brackets or the 2 in (NH_4)_2SO_4, and writing NaS for sodium sulfid
 # Dot-and-cross diagrams
 Only the outer shells need to be shown unless the question says otherwise.
 @ions NaCl MgCl2
-Check these four things:
-- the **right number of electrons transferred**, shown with the other symbol
-- the **metal ion** with an empty or a full outer shell (2,8 for Na^+ and Mg^2+)
-- the **non-metal ion** with eight outer electrons
-- **square brackets and the charge** on every ion, and the correct number of each ion.
+Check these five things:
+- The **right number of electrons** has moved from the metal to the non-metal. Draw them with the metal's symbol, so that they stand out from the others.
+- The **metal ion** has lost its outer electrons. You can leave its outer shell empty, or draw the full shell underneath it (2,8 for Na^+ and Mg^2+).
+- The **non-metal ion** has eight outer electrons.
+- Every ion has **square brackets and its charge**.
+- There is the right number of each ion, such as two Cl^- for one Mg^2+.
 @src r2c25 r1cr24
 
 ## bond | What the bond is | 1.41
@@ -74,7 +86,7 @@ M. **Structure:** it is a **giant ionic lattice**
 M. **Bonding:** with **strong electrostatic attraction** between **oppositely charged ions**
 M. **Energy:** so a **lot of energy** is needed to overcome the attraction.
 **What loses marks:** writing only “giant” and not “giant ionic lattice”, or mentioning **intermolecular forces**, molecules or covalent bonds. There are no molecules in an ionic compound.
-When comparing two substances, write about **both**. CaBr_2 is giant ionic with strong attraction. Caffeine is simple molecular with weak intermolecular forces. More energy is needed for CaBr_2.
+When you compare two substances, write about **both**. For example: “CaBr_2 is a giant ionic lattice with strong attraction between its ions. Caffeine is simple molecular, with weak intermolecular forces. More energy is needed to overcome the attraction in CaBr_2.”
 @src m1c24 r1c23 r1cr23 r1cr24
 !!!
 ~ Ions with higher charges attract more strongly. This is why magnesium oxide (2+ and 2−) melts at a much higher temperature than sodium chloride (1+ and 1−).

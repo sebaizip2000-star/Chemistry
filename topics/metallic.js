@@ -14,7 +14,9 @@ Metals have a **giant structure** of **positive ions in a regular arrangement**,
 # What metallic bonding is
 Metallic bonding is the **strong electrostatic attraction between positive metal ions and delocalised electrons**.
 !!! What loses marks
-Leaving out the word **delocalised**, or mixing in covalent or ionic ideas. Metals have no molecules, so never write “intermolecular forces”.
+- Leaving out the word **delocalised**.
+- Writing “intermolecular forces”. Metals have no molecules.
+- Mentioning shared electrons or negative ions, which belong to covalent and ionic bonding.
 @src r2cr23 r2cr25
 !!!
 
@@ -24,14 +26,14 @@ Leaving out the word **delocalised**, or mixing in covalent or ionic ideas. Meta
 | Conducts electricity | **Delocalised electrons are free to move** through the structure and carry the current |
 | Malleable (can be hammered into shape) | The ions are in regular **layers** that can **slide over each other** |
 | ~ High melting point | **Strong attraction** between positive ions and delocalised electrons needs a **lot of energy** to overcome |
-~ When the layers slide, the delocalised electrons move with them and still attract the ions. This is why a metal bends and does not shatter.
+~ When the layers slide, the delocalised electrons still attract the ions and hold the metal together. This is why a metal bends and does not shatter.
 !!! How to answer: “Explain why magnesium is malleable” (2 marks)
 M. The ions (or atoms) are arranged in regular **layers**
 M. which can **slide over each other**.
-Stating that the atoms are the same size is not enough without the sliding layers.
+It is not enough to say that the atoms are the same size. You must say that the layers slide.
 @src r2cr25 r2cr24 r2c25n
 !!!
-For “conducts electricity”, the charge carriers are **electrons** in metals and graphite, but **ions** in molten or dissolved ionic compounds.
+Take care to say what is moving when a substance conducts. In metals and graphite it is **electrons**. In molten or dissolved ionic compounds it is **ions**.
 `,recap:`
 # Structure
 - [[Positive ions]] in a [[regular arrangement]], in a sea of [[delocalised electrons]].

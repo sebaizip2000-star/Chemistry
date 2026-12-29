@@ -8,7 +8,7 @@ topic('mixtures',{lead:'Telling pure substances from mixtures, and separating th
 !!! Wording that matters
 - **Element:** say “only one type of atom”. “Made of carbon” is not enough.
 - **Compound:** you need both ideas, **different** elements and **chemically bonded**.
-- O_2 and Cl_2 are elements, not compounds. A molecule is not automatically a compound.
+- O_2 and Cl_2 are molecules, but they are still elements and not compounds. Each contains only one type of atom.
 @src r1cr24 r1cr23
 !!!
 
@@ -29,27 +29,27 @@ A **pure** substance melts and boils at **fixed** temperatures. A **mixture** me
 ### Filtration and crystallisation
 @fig filter
 - **Filtration:** the insoluble solid stays in the filter paper as the **residue**. The liquid that passes through is the **filtrate**.
-- **Crystallisation:** heat the solution until it is saturated (crystals form on a cold glass rod). Leave it to **cool** so crystals form. **Filter** them off, then **dry** them between filter papers or in a warm oven.
+- **Crystallisation:** heat the solution until it is saturated. To check, dip in a cold glass rod: crystals form on it. Leave the solution to **cool** so that crystals form. **Filter** them off, then **dry** them between filter papers or in a warm oven.
 ### Simple distillation
 @fig distil
 The solution is heated and the solvent **evaporates**. Its vapour passes into the condenser, where it **cools and condenses** back to a liquid. The dissolved solid stays in the flask.
 ### Fractional distillation
-This has a **fractionating column** above the flask. The liquid with the **lowest boiling point** reaches the top and distils over first. The column is hottest at the bottom and coolest at the top, so other vapours condense and run back.
+This has a **fractionating column** above the flask. The liquid with the **lowest boiling point** reaches the top and distils over first. The column is hottest at the bottom and coolest at the top, so vapours with higher boiling points condense on the way up and run back into the flask.
 ~ The column is packed with glass beads. Their large surface area lets vapours condense and evaporate many times, which gives a better separation.
 !!! How to answer: “How would you separate X from Y?”
-First ask what is **soluble** and what you want to keep. A soluble solid mixed with an insoluble solid needs four steps:
-M. **Dissolve** in water and stir.
-M. **Filter** to remove the insoluble solid.
+First decide which substance is **soluble** and which one you want to keep. To get salt from a mixture of salt and sand, use four steps:
+M. **Dissolve** the salt by adding water and stirring.
+M. **Filter** to remove the sand.
 M. **Heat** the filtrate to evaporate some of the water.
 M. Leave to **cool and crystallise**, then filter and dry.
-Naming the wrong distillation loses the mark: “fractional” was rejected where simple distillation was needed, and the other way round.
+Take care to name the right kind of distillation. Mark schemes reject “fractional” where simple distillation is needed, and the other way round.
 @src m1c23 r1c23 m1c24 r1cr24
 !!!
 
 ## chromatograms | Reading chromatograms | 1.11, 1.12
 # Reading chromatograms
 @anim chroma
-Each dye is attracted to the paper and to the solvent by different amounts. A dye that is **more soluble** in the solvent travels further, so the dyes separate.
+As the solvent soaks up the paper, it carries the dyes with it. A dye that is **more soluble** in the solvent travels further, so the dyes separate.
 - **One spot** means one dye (a pure substance). **Several spots** mean a mixture.
 - Spots at the **same height** as a known substance show that it contains that substance.
 - A spot that stays on the baseline is **insoluble** in that solvent. You cannot tell how many dyes it contains.
@@ -60,7 +60,7 @@ Measure both distances from the **baseline**, and measure to the **middle** of t
 !!! What loses marks
 - Writing the Rf fraction upside down, or measuring the solvent from the bottom of the paper and not from the baseline.
 - “Most soluble dye” means the one that **travelled furthest**, not the one with the most spots.
-- If a question asks which dyes are present, refer to **spot positions**: “E and H both have a spot at the same height, so both contain the same dye”.
+- If a question asks which dyes are present, write about the **positions of the spots**. For example: “E and H both have a spot at the same height, so they contain the same dye”.
 @src m1c24 r1cr24 r1c25
 !!!
 

@@ -3,8 +3,8 @@ topic('tests',{lead:'Every test you need to know: the method first, then the res
 # Method, then result
 Test questions nearly always give **one mark for what you do** and **one mark for what you see**. A result with no method usually scores nothing.
 - Say “white **precipitate**”, not “goes cloudy” or “turns white”.
-- If you name the wrong reagent, you also lose the result mark.
-- Asked for a **test**, do not describe a property.
+- If you name the wrong reagent, you lose the mark for the result too.
+- If you are asked for a **test**, describe something you do. Do not just give a property of the substance.
 
 ## gas | Tests for gases | 2.44
 # Tests for gases
@@ -24,7 +24,7 @@ Test questions nearly always give **one mark for what you do** and **one mark fo
 
 ## flame | Flame tests | 2.45, 2.46
 # Flame tests for metal ions
-1. Clean a **platinum or nichrome wire** by dipping it in **concentrated hydrochloric acid** and holding it in a hot (**roaring blue**) Bunsen flame, until it gives no colour.
+1. Clean a **platinum or nichrome wire**. Dip it in **concentrated hydrochloric acid**, then hold it in a hot (**roaring blue**) Bunsen flame. Repeat until it gives no colour.
 2. Dip it in the acid again, then into the **solid sample**.
 3. Hold it in the edge of the blue flame and note the colour.
 | Ion | Flame colour |
@@ -45,9 +45,10 @@ Dissolve the solid in water, then add sodium hydroxide solution.
 | Iron(II), Fe^2+ | **Green** precipitate | Fe(OH)_2 |
 | Iron(III), Fe^3+ | **Brown** precipitate | Fe(OH)_3 |
 | Ammonium, NH_4^+ | No precipitate. **Warm it:** the gas turns **damp red litmus blue** | none (ammonia gas) |
+Each precipitate is a metal hydroxide. The charge on the metal ion tells you how many OH^- ions it needs:
 Cu^2+(aq) + 2OH^-(aq) → Cu(OH)_2(s)
 Fe^3+(aq) + 3OH^-(aq) → Fe(OH)_3(s)
-The charge tells you how many OH^- ions are needed.
+Ammonium ions give ammonia gas and water:
 NH_4^+ + OH^- → NH_3 + H_2O
 ~ The green iron(II) precipitate slowly turns brown at the surface, as oxygen in air oxidises it.
 !!! Ammonium takes four steps
@@ -63,6 +64,7 @@ Add **sodium hydroxide solution**, **warm**, hold **damp red litmus** in the gas
 | Iodide, I^- | Dilute nitric acid | Silver nitrate solution | **Yellow** precipitate |
 | Sulfate, SO_4^2- | Dilute **hydrochloric acid** | **Barium chloride** solution | **White** precipitate |
 | Carbonate, CO_3^2- | Dilute **hydrochloric acid** | Pass the gas through limewater | Fizzes; limewater turns **cloudy** |
+The ionic equations show how the precipitates and the gas form:
 Ag^+(aq) + Cl^-(aq) → AgCl(s)
 Ba^2+(aq) + SO_4^2-(aq) → BaSO_4(s)
 CO_3^2- + 2H^+ → CO_2 + H_2O
@@ -79,8 +81,8 @@ CO_3^2- + 2H^+ → CO_2 + H_2O
 | Is **water present**? | Add **anhydrous copper(II) sulfate** | Turns from **white to blue** |
 | Is the water **pure**? | Measure the **boiling point** | Boils at exactly **100 °C** |
 CuSO_4(s) + 5H_2O(l) → CuSO_4·5H_2O(s)
-!!! Don't swap them
-Anhydrous copper(II) sulfate turns blue with **anything containing water**, even sea water. It says nothing about purity. For purity, say you **heat it and measure the temperature** at which it boils. Pure water also freezes at 0 °C.
+!!! Do not swap these two tests
+Anhydrous copper(II) sulfate turns blue with **anything that contains water**, even sea water, so it cannot show that water is pure. To test for purity, **heat the water and measure the temperature** at which it boils. Pure water also freezes at exactly 0 °C.
 @src m2c23 r1c23
 !!!
 `,recap:`

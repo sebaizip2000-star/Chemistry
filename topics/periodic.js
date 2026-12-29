@@ -9,12 +9,13 @@ topic('periodic',{lead:'How the table is laid out, and what an element’s posit
 # Electronic configurations
 Electrons fill shells from the inside out. The first shell holds up to **2**, the second up to **8**, and the third holds **8** for the first 20 elements.
 @shell C 2,4 ; Mg 2,8,2 ; Cl 2,8,7 ; Ca 2,8,8,2
-**Position tells you the configuration, and the other way round:**
+If you know where an element is in the table, you can work out its configuration. It works the other way round too:
 - **Group number = number of electrons in the outer shell.** Group 0 elements have a full outer shell.
 - **Period number = number of shells** that contain electrons.
 **Example:** 2,8,6 has three shells and six outer electrons, so it is in **Period 3, Group 6**. It is sulfur.
 !!! What loses marks
-Period depends on the number of **shells**, and candidates often got this wrong. Remember that Period 1 has only hydrogen and helium, so sodium starts Period **3**, not Period 2. Take care to use the atomic number, not the mass number, when you count electrons.
+- Getting the **period** wrong. It is the number of **shells**. Period 1 contains only hydrogen and helium, so sodium is in Period **3**, not Period 2.
+- Using the mass number to count electrons. Use the **atomic number**.
 @src r1c25 r2c24
 !!!
 
@@ -27,7 +28,7 @@ Metals are on the **left and in the centre**. Non-metals are on the **right**, a
 **How to use it:** calcium conducts and its oxide is basic, so calcium is a metal. Sulfur does not conduct and its oxide is acidic, so sulfur is a non-metal.
 ~ A few non-metal oxides, such as water and carbon monoxide, are neutral.
 !!! Wording that matters
-Calcium oxide is **basic** and silicon dioxide is **acidic**. Do not call calcium oxide “an alkali” here.
+Calcium oxide is **basic** and silicon dioxide is **acidic**. Do not call calcium oxide “an alkali” in this answer.
 @src m1cr25
 !!!
 
@@ -45,7 +46,8 @@ The Group 0 elements (helium, neon, argon and so on) do not readily react becaus
 M. they have a **full outer shell** of electrons
 M. so they do **not lose, gain or share electrons** easily.
 !!! What loses marks
-Repeating “it is a noble gas” or “it is unreactive” explains nothing. Mention both **losing and gaining** electrons. Naming only one lost the mark in June 2023.
+- Writing “it is a noble gas” or “it is unreactive”. This repeats the question and explains nothing.
+- Mentioning only losing or only gaining electrons. You need **both**, as in June 2023.
 @src r2c23 r2cr23
 !!!
 `,recap:`

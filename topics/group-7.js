@@ -9,7 +9,7 @@ All the halogens exist as **diatomic molecules**: Cl_2, Br_2, I_2.
 **Going down the group:** the **colour gets darker** and the **melting and boiling points increase**.
 ~ Boiling points rise because the molecules get larger, so the intermolecular forces are stronger and need more energy to overcome.
 !!! Three colours of iodine
-Solid iodine is **grey**, its vapour is **purple**, and its solution in water is **brown**. Displacement questions want **brown**. Grey or purple lost the mark.
+Solid iodine is **grey**, its vapour is **purple**, and its solution in water is **brown**. Displacement reactions happen in water, so there the answer is **brown**. Candidates who wrote grey or purple lost the mark.
 @src r2cr23
 !!!
 
@@ -19,12 +19,12 @@ Solid iodine is **grey**, its vapour is **purple**, and its solution in water is
 | State | Gas | Solid |
 | Colour | Pale yellow | Very dark, almost black |
 | Reactivity | Most reactive halogen | Least reactive of these |
-Astatine forms the **At^-** ion and compounds such as NaAt. Any halogen above it would displace it from solution.
+Astatine forms the **At^-** ion and compounds such as NaAt. Any of the halogens above it in the group would displace it from a solution of its salt.
 @src r2cr23 m1cr25
 
 ## displace | Displacement reactions | 2.7
 # Displacement reactions
-A **more reactive** halogen displaces a **less reactive** halogen from a solution of its halide.
+A **more reactive** halogen displaces a **less reactive** halogen from a solution of its halide. The table shows what happens when each halogen is added to each solution.
 | | Potassium chloride | Potassium bromide | Potassium iodide |
 | Chlorine water | No reaction | Turns **orange**: bromine | Turns **brown**: iodine |
 | Bromine water | No reaction | No reaction | Turns **brown**: iodine |
@@ -39,7 +39,7 @@ Chlorine displaces both others, bromine displaces only iodine, and iodine displa
 - **Chlorine** is the element, Cl_2. **Chloride** is the ion, Cl^-. Mixing them up is penalised.
 - “**Bromide ions** are oxidised”, not “bromine is oxidised”.
 - “Chlorine displaces **bromine**”, not “chlorine displaces bromide”. The element is what gets pushed out.
-- For a full explanation, give the **colour change**, what it shows, and the comparison: “the solution turns brown because iodine forms, so bromine is more reactive than iodine”.
+- For a full explanation, give three things: the **colour change**, what it shows, and which halogen is more reactive. For example: “The solution turns brown because iodine forms. This shows that bromine is more reactive than iodine”.
 @src m1c23 r1c23 m1cr25 r2cr23 r2c25n
 !!!
 

@@ -15,7 +15,7 @@ These show whether something is acidic or alkaline, but not **how** acidic. Writ
 | 7 | **Neutral** | Green |
 | 8 to 10 | Weakly alkaline | Blue-green to blue |
 | 11 to 14 | Strongly alkaline | Purple |
-**To estimate a pH:** put a drop of the solution on universal indicator paper (or add a few drops of the indicator) and **compare the colour with a pH chart**.
+**To estimate a pH:** put a drop of the solution on universal indicator paper, then **compare the colour with a pH chart**. You can also add a few drops of the indicator to the solution itself.
 ~ A pH meter gives a more accurate value.
 
 ## ions | Ions and neutralisation | 2.31, 2.32
@@ -39,16 +39,16 @@ A titration finds the **exact volume** of acid that neutralises a known volume o
 6. Stop when the indicator **just changes colour**. Record the final reading. The volume used is the **titre**.
 7. **Repeat** until you have **concordant** results (within **0.2 cm³** of each other).
 !!! The details that get marks
-- **Pipette, not measuring cylinder**, for the 25.0 cm³: it is more accurate.
-- **Burette, not pipette**, for the acid: it can add variable amounts and measure them accurately.
-- **Methyl orange:** alkali in the flask is **yellow**, and turns **orange** at the end point (red if you add too much).
-- **Phenolphthalein:** alkali in the flask is **pink**, and turns **colourless**.
-- **Universal indicator is no use**, because it changes gradually through many colours.
-- **Swirl** to mix, so all of the acid and alkali react.
+- Measure the 25.0 cm³ with a **pipette**, not a measuring cylinder, because a pipette is more accurate.
+- Add the acid from a **burette**, not a pipette, because a burette can add any volume and measure it accurately.
+- **Methyl orange** is **yellow** in the alkali. It turns **orange** at the end point, and red if you add too much acid.
+- **Phenolphthalein** is **pink** in the alkali and turns **colourless** at the end point.
+- **Do not use universal indicator.** It changes gradually through many colours, so there is no clear end point.
+- **Swirl** the flask to mix the acid and alkali, so that they react fully.
 @src r2c23 r2cr24 r2cr25
 !!!
 ### Reading the burette and finding the mean
-Give burette readings to **two decimal places**, ending in **0 or 5** (24.00, 24.05). Use only **concordant** titres in the mean.
+Give burette readings to **two decimal places**, ending in **0 or 5** (24.00, 24.05). When you work out the mean, use only the **concordant** titres.
 | | 1 | 2 | 3 | 4 |
 | Final reading in cm³ | 24.90 | 23.95 | 47.55 | 24.15 |
 | Starting reading in cm³ | 0.00 | 0.50 | 23.95 | 0.60 |
@@ -60,7 +60,7 @@ Titres 2, 3 and 4 are within 0.2 cm³ of each other. Mean = (23.45 + 23.60 + 23.
 1. Moles of HCl = 0.100 × 23.50 ÷ 1000 = 0.00235.
 2. The equation is 1 : 1, so moles of NaOH = 0.00235.
 3. Concentration = 0.00235 ÷ (25.0 ÷ 1000) = **0.0940 mol/dm³**.
-With H_2SO_4 + 2NaOH → Na_2SO_4 + 2H_2O the ratio is 1 : 2, so **double** the moles of acid. More practice in [Moles](#moles-learn).
+Check the ratio in the equation every time. In H_2SO_4 + 2NaOH → Na_2SO_4 + 2H_2O it is 1 : 2, so there you **double** the moles of acid to find the moles of alkali. More practice in [Moles](#moles-learn).
 `,recap:`
 # Indicators
 - Litmus: acid [[red]], alkali [[blue]].

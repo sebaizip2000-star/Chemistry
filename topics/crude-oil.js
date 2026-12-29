@@ -14,7 +14,7 @@ M. Each fraction **condenses** where the temperature reaches its **boiling point
 M. **Short** chains have **low** boiling points, so they come off near the **top**. **Long** chains come off near the **bottom**.
 @src r1cr24 r2c24
 !!!
-Fractional distillation separates the molecules. It does **not** break them, and no covalent bonds are broken.
+Fractional distillation only separates the molecules from each other. It does **not** break any covalent bonds.
 
 ## fractions | Fractions and uses | 4.9, 4.10
 # The main fractions
@@ -41,13 +41,14 @@ A **fuel** is a substance that **releases heat energy when it is burned**.
 ### Complete combustion: plenty of oxygen
 Products: **carbon dioxide and water**.
 C_3H_8 + 5O_2 → 3CO_2 + 4H_2O
-**To balance:** carbon first, then hydrogen, then oxygen last.
+**To balance it:** start with carbon, then hydrogen, and leave oxygen until last.
 ### Incomplete combustion: not enough oxygen
 Products: **carbon monoxide** and/or **carbon** (soot), with **water**.
 C_3H_8 + 3½O_2 → 3CO + 4H_2O
+You can leave the ½ in front of O_2, or double every number in the equation.
 Say “**not enough** oxygen” or “limited oxygen”. “No oxygen” is wrong, because then nothing would burn.
 !!! How to answer: “Why is carbon monoxide poisonous?”
-It **reduces the capacity of the blood to carry oxygen**. It does this by binding to haemoglobin. “It stops you breathing” or “it is toxic” does not score.
+It **reduces the capacity of the blood to carry oxygen**. It does this by binding to haemoglobin. Answers such as “it stops you breathing” or “it is toxic” do not score.
 @src r1cr24 r1c25 r2c23
 !!!
 
@@ -73,7 +74,7 @@ Both gases **dissolve in and react with water in the air**, forming acids that f
 C_{10}H_{22} → C_8H_{18} + C_2H_4
 @fig crack
 To write a cracking equation, make the carbons and hydrogens add up on both sides. At least one product is an **alkene**.
-This is **thermal decomposition**.
+Cracking is a type of **thermal decomposition**, because heat breaks the molecules down.
 !!! How to answer: “Explain why cracking is needed”
 M. Fractional distillation gives **more long-chain** hydrocarbons than are needed (low demand)
 M. and **not enough short-chain** ones, which are in **high demand**

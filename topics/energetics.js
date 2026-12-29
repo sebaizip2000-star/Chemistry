@@ -11,7 +11,7 @@ Memory hook: **ex**othermic, heat **ex**its.
 
 ## calorimetry | Measuring heat changes | 3.2, 3.8
 # Calorimetry
-Let the reaction heat (or cool) a known mass of water, and measure the temperature change.
+In calorimetry, you let a reaction heat (or cool) a known mass of water or solution, and measure the temperature change.
 ### Reactions in solution: dissolving, neutralisation, displacement
 @fig calor
 1. Measure a known volume of solution into a **polystyrene cup** standing in a beaker.
@@ -36,11 +36,11 @@ You need to be able to investigate the temperature change in all four types: **d
 @src r1c23 r1c25 r1cr23 r1cr24 m1c23
 !!!
 ### Finding the maximum from a graph
-Add acid to alkali in small portions, and record the temperature each time. Draw **two straight lines of best fit** and extend them until they cross.
+In a neutralisation, you can add acid to alkali in small portions and record the temperature each time. Draw **two straight lines of best fit** and extend them until they cross.
 @plot Temperature as acid is added to 25 cm³ of alkali <<
 {"xl":"Volume of acid added in cm³","yl":"Temperature in °C","x":[0,50],"y":[16,36],"xt":[0,10,20,30,40,50],"yt":[16,20,24,28,32,36],"lines":[{"p":[[0,20],[27,33.5]],"straight":1},{"p":[[22,33.04],[50,28]],"straight":1}],"pts":[[0,20],[5,22.5],[10,25],[15,27.5],[20,30],[30,31.6],[35,30.7],[40,29.8],[45,28.9]],"notes":[[29,34.3,"lines cross: neutralised"]]}
 >>
-The lines cross at the **maximum temperature** and at the **volume that exactly neutralises** the alkali. After that, extra cool acid lowers the temperature.
+The point where the lines cross tells you two things: the **maximum temperature**, and the **volume of acid that exactly neutralises** the alkali. After that point, the extra acid is cool and lowers the temperature.
 @src m1cr25
 
 ## calculate | Calculating Q | 3.3
@@ -68,7 +68,7 @@ This is the heat energy change **per mole**, in **kJ/mol**.
 4. The temperature rose, so it is exothermic: **ΔH = −693 kJ/mol**
 !!! Two marks that are easy to lose
 - **Divide by 1000** to turn J into kJ.
-- **Put in the sign.** Temperature rises: **−**. Temperature falls: **+**.
+- **Put in the sign.** If the temperature rises, ΔH is **negative**. If it falls, ΔH is **positive**.
 @src r1c23 m1c24 r1cr24
 !!!
 **With solutions:** 25.0 cm³ of 1.00 mol/dm³ HCl is mixed with 25.0 cm³ of 1.00 mol/dm³ NaOH. The temperature rises by 6.6 °C.
@@ -85,7 +85,7 @@ This is the heat energy change **per mole**, in **kJ/mol**.
 !!! Drawing marks
 M. Products line at the correct level: **below** for exothermic, **above** for endothermic, with the products written on it
 M. A **single-headed** arrow **from the reactants line to the products line**, labelled ΔH.
-Use a ruler, and make the arrow touch both levels. Double-headed arrows, or ones that stop short, lose the mark.
+Use a ruler, and make the arrow touch both levels. Arrows with two heads, or arrows that stop short, lose the mark.
 @src r2c24 r2c25 r2cr24 r2c25n
 !!!
 
@@ -97,7 +97,7 @@ Use a ruler, and make the arrow touch both levels. Double-headed arrows, or ones
 M. Energy is **taken in** to **break** bonds and **given out** when bonds are **made**
 M. **More** energy is given out making bonds than is taken in breaking them.
 **Zero marks** for “energy is needed to make bonds”.
-For **endothermic**, swap it: more energy is taken in breaking bonds than is given out making them.
+For an **endothermic** reaction, say the opposite: more energy is taken in breaking bonds than is given out making them.
 @src r2c23 r2cr23 r2cr24 r2cr25
 !!!
 ### Calculating ΔH

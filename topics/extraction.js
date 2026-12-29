@@ -29,7 +29,7 @@ You must compare with **carbon**. “It is very reactive” is not enough. For i
 
 ## comment | Judging a process | 2.24C
 # Commenting on an extraction process
-You may be given information about a process you have never met. You do not need to know it already. Use the data and look for:
+You may be given information about a process you have never met. You are not expected to know it. Use the information in the question and think about:
 - **Energy:** high temperatures and electricity cost money.
 - **Raw materials:** how cheap they are, and how much metal the ore contains.
 - **Reactivity:** is the reducing agent more reactive than the metal?
@@ -46,7 +46,7 @@ You may be given information about a process you have never met. You do not need
 | Mild steel (low carbon) | Car bodies, bridges, ship hulls | Strong but still malleable: easily pressed into shape |
 | High-carbon steel | Cutting tools, knives, springs | Very hard and strong (but brittle) |
 | Stainless steel | Cutlery, sinks, surgical tools | Resists corrosion (contains chromium) |
-Always give the **use with its property**, for example “aluminium is used for aircraft because it has a **low density**”. “Light” or “strong” with no metal named is weak.
+Always link the **use to the property**. For example: “aluminium is used for aircraft because it has a **low density**”. Write “low density”, not “light”.
 
 ## alloys | Alloys | 2.26C, 2.27C
 # Alloys
@@ -61,7 +61,10 @@ M. so the layers **cannot slide** over each other as easily.
 @src r2cr23 m2c25n
 !!!
 !!! Six markers: pure iron or high-carbon steel?
-A long question on this rewards all three parts: what an alloy **is**, a **use of each** with its property (pure iron for gates as it is malleable; high-carbon steel for cutting tools as it is hard), and the **layers** explanation above.
+A long question on this has three parts. Cover all of them:
+- **What an alloy is:** a mixture of a metal with one or more other elements.
+- **A use for each**, linked to its property. Pure iron is malleable, so it is used for gates. High-carbon steel is hard, so it is used for cutting tools.
+- **Why steel is harder**, using the explanation with layers above.
 @src m2c25n
 !!!
 `,recap:`

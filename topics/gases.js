@@ -9,7 +9,7 @@ topic('gases',{lead:'What air is made of, how we know, and what happens when thi
 
 ## oxygen | Percentage of oxygen | 2.10, 2.14
 # Finding the percentage of oxygen in air
-All the methods work the same way: something **reacts with all the oxygen** in a known volume of air, and you measure how much the **volume goes down**.
+All the methods work in the same way. Something **reacts with all the oxygen** in a known volume of air, and you measure how far the **volume goes down**.
 **percentage of oxygen = decrease in volume ÷ starting volume of air × 100**
 ### Using a metal: heated copper
 @fig air
@@ -19,17 +19,17 @@ All the methods work the same way: something **reacts with all the oxygen** in a
 4. When the volume stops changing, let the apparatus **cool to room temperature**. Then read the volume.
 If 100 cm³ becomes 79 cm³, the oxygen was 21 cm³, so air is 21% oxygen.
 ### Using a metal: rusting iron
-Damp iron wool is left in a measuring tube upturned in water. As the iron rusts it uses up oxygen, and the **water level rises**. Leave it for several days until the level stops changing.
+Damp iron wool is placed in a measuring tube, which stands upside down in water. As the iron rusts it uses up oxygen, so the **water level rises** inside the tube. Leave it for several days until the level stops changing.
 ### Using a non-metal: phosphorus
-Phosphorus burns, or smoulders, in air trapped above water, forming an oxide that dissolves. The water rises to replace the oxygen.
+Phosphorus reacts with the oxygen in some air trapped above water. The oxide it forms dissolves in the water, so it takes up no space. The water rises to replace the oxygen.
 ### Required practical
 You can use any of these. Measure the volume of air at the start and at the end, and use the formula above.
 **Example:** the air in a tube is 25.0 cm³ at the start and 19.9 cm³ at the end. Oxygen = 5.1 ÷ 25.0 × 100 = **20.4%**.
 !!! The questions they ask
 - **Why let it cool before measuring?** Gas **expands when hot**, so the volume would read too high.
-- **Why is the result below 21%?** Not enough copper, iron or phosphorus to use up **all** the oxygen, or not left long enough.
+- **Why is the result below 21%?** There was not enough copper, iron or phosphorus to use up **all** the oxygen, or it was not left for long enough.
 - **How do you know it has finished?** The volume stays **constant**.
-- For the calculation, use the oxygen **used up**, not the gas that remains. If the apparatus has extra air space, include it in the starting volume.
+- **Which volume goes in the calculation?** Use the oxygen that was **used up**, not the gas that remains. If there is also air in other parts of the apparatus, such as a connecting tube, add it to the starting volume.
 @src r1cr23 r2c23
 !!!
 
@@ -40,7 +40,7 @@ You can use any of these. Measure the volume of air at the start and at the end,
 | Sulfur | **Blue flame**, colourless choking gas | S + O_2 → SO_2 | Acidic: turns indicator red |
 | Hydrogen | Pale blue flame, or a pop | 2H_2 + O_2 → 2H_2O | Neutral: it is water |
 !!! Learn the sulfur flame
-Few candidates knew that sulfur burns with a **blue flame**. Its oxide is **acidic**, so universal indicator turns red, orange or yellow, never blue.
+Few candidates knew that sulfur burns with a **blue flame**. The gas it makes is **acidic**, so universal indicator turns red, orange or yellow. It never turns blue.
 @src r1cr23
 !!!
 
@@ -50,7 +50,7 @@ Many metal carbonates break down when heated. This is **thermal decomposition**.
 metal carbonate → metal oxide + carbon dioxide
 CuCO_3(s) → CuO(s) + CO_2(g)
 **What you see:** the **green** copper(II) carbonate turns **black** (copper(II) oxide). The gas turns limewater cloudy.
-Do not add oxygen to the left-hand side. Nothing is burning.
+Do not add oxygen to the left-hand side of the equation, because nothing is burning.
 @src r2c23
 
 ## greenhouse | Carbon dioxide and climate | 2.13

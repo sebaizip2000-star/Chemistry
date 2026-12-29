@@ -22,7 +22,7 @@ const EMERGENCY=[
  need:`- Reactivity order: potassium, sodium, lithium, calcium, magnesium, aluminium, zinc, iron, copper, silver, gold.
 - A **more reactive** metal displaces a **less reactive** one from its compounds.
 - Full version: [Reactivity series](#reactivity-learn).`,
- lose:`- In thermite, **iron(III) oxide** is reduced. “Iron loses oxygen” is rejected.
+ lose:`- When aluminium reacts with iron(III) oxide, it is the **iron(III) oxide** that is reduced. “Iron loses oxygen” is rejected.
 - Only **iron and steel** rust. “Zinc rusts” is always wrong.
 - For sacrificial protection, say zinc is **more reactive**, so it is **oxidised in place of** iron.
 @src m1c24 r1cr23 r2c24 m1cr25`,
@@ -39,9 +39,9 @@ const EMERGENCY=[
  need:`- Acid + base → salt + water. Acid + carbonate → salt + water + carbon dioxide.
 - All **nitrates** and all **sodium, potassium and ammonium** compounds are soluble.
 - Full version: [Acids, alkalis and titrations](#titrations-learn), [Acids, bases and salts](#salts-learn).`,
- lose:`- **Pipette** for the 25.0 cm³, **burette** for the one you add. Average only the **concordant** results.
-- Soluble salt: **do not heat to dryness**. Heat until saturated, then **cool**.
-- Insoluble salt: mix, filter, **wash with distilled water**, dry. **No crystallising**.
+ lose:`- Use a **pipette** to measure the 25.0 cm³ and a **burette** for the solution you add. Average only the **concordant** results.
+- To make a soluble salt, heat the solution until it is saturated, then **cool** it. **Do not heat it until it is dry.**
+- To make an insoluble salt, mix the solutions, filter, **wash with distilled water** and dry. **Do not crystallise it.**
 @src r2c23 r2cr24 m2c24 r2cr23 m1cr25`,
  from:[['titrations',['titration']],['salts',['soluble','insoluble']]]},
 {id:'tests',name:'Chemical tests',why:'Pure memory, and a result with no method usually scores nothing.',
@@ -93,7 +93,7 @@ const EMERGENCY=[
 - Alcohols end in **-ol** and contain –OH. Carboxylic acids end in **-oic acid** and contain –COOH.
 - Full version: [Alcohols](#alcohols-learn), [Carboxylic acids](#carboxylic-acids-learn), [Esters](#esters-learn).`,
  lose:`- An ester's **first** word comes from the **alcohol**, and its second from the acid.
-- Fermentation is done without air so that ethanol is not **oxidised to ethanoic acid**. Too hot and enzymes are **denatured**.
+- Fermentation is done without air so that ethanol is not **oxidised to ethanoic acid**. If it gets too hot, the enzymes are **denatured**.
 - Show the **O–H bond** in displayed formulae.
 @src r2c23 r2cr23 r2cr25 r2c24`,
  from:[['alcohols',['oxidise','make','ferment']],['carboxylic-acids',['reactions']],['esters',['ethyl','name','practical']]]},

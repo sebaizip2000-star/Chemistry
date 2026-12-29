@@ -48,10 +48,10 @@ CuO(s) + H_2SO_4(aq) → CuSO_4(aq) + H_2O(l)
 @fig filter
 The product is **blue** crystals of CuSO_4·5H_2O.
 !!! Why each step?
-- **Excess solid:** so that **all the acid reacts**. Otherwise acid would be left in the crystals.
-- **Filter:** to remove the **unreacted solid**.
-- **Do not heat to dryness:** the crystals would lose their **water of crystallisation** and turn white. Methods that evaporate all the water lose marks.
-- **Testing for the crystallisation point:** dip in a glass rod; crystals form on it as it cools.
+- **Why use excess solid?** So that **all the acid reacts**. Otherwise acid would be left in the crystals.
+- **Why filter?** To remove the **unreacted solid**.
+- **Why not heat until it is dry?** The crystals would lose their **water of crystallisation** and turn white. Methods that evaporate all the water lose marks.
+- **How do you know when to stop heating?** Dip in a glass rod and take it out. If crystals form on it as it cools, the solution is ready.
 @src m1cr25 r2c25 r2cr24
 !!!
 The same method works with an insoluble **carbonate**, or a metal such as zinc. The reaction has finished when the fizzing stops and solid remains.
@@ -67,7 +67,7 @@ Full titration steps are in [Acids, alkalis and titrations](#titrations-learn).
 ## insoluble | Insoluble salts | 2.41C, 2.43C
 # Making an insoluble salt
 Mix two **soluble** salts, one containing each ion you need. The insoluble salt forms as a **precipitate**.
-To make lead(II) sulfate, take the lead(II) ions from the **nitrate** and the sulfate ions from **sodium sulfate**. Nitrates and sodium compounds are always soluble, so this trick always works.
+To make lead(II) sulfate, take the lead(II) ions from the **nitrate** and the sulfate ions from **sodium sulfate**. Nitrates and sodium compounds are always soluble, so you can choose them for any insoluble salt.
 ### Required practical: lead(II) sulfate
 Pb(NO_3)_2(aq) + Na_2SO_4(aq) → PbSO_4(s) + 2NaNO_3(aq)
 Ionic equation: Pb^2+(aq) + SO_4^2-(aq) → PbSO_4(s)
@@ -77,10 +77,10 @@ Ionic equation: Pb^2+(aq) + SO_4^2-(aq) → PbSO_4(s)
 4. **Dry** it in a warm oven or between filter papers.
 Lead compounds are **toxic**, so wear gloves and wash your hands.
 !!! What loses marks
-- **Crystallising.** The salt is already solid. If you heat the solution you score nothing for those steps.
-- Starting with a **solid** reactant. Both must be dissolved, so say “**solution**”.
+- Trying to **crystallise** the salt. It is already a solid, so heating the solution scores nothing.
+- Starting with a **solid** reactant. Both reactants must be dissolved, so write “**solution**” for each one.
 - Forgetting to **wash**, or washing with tap water.
-- Drying the **filtrate** instead of the residue.
+- Drying the **filtrate**. The salt is the solid left in the filter paper, which is the residue.
 @src m2c24 r2c24 r2cr23
 !!!
 `,recap:`

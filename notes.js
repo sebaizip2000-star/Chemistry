@@ -27,7 +27,7 @@ function blocks(src){
   if(m=s.match(/^@(\w+) ?(.*)/)){ let args=m[2], body=''; if(args.endsWith('<<')){ args=args.slice(0,-2).trim(); body=until('>>'); } const d=DIAGRAM[m[1]]; if(!d) throw Error('No diagram '+m[1]); out+=x?`<div${x}>${d(args,body)}</div>`:d(args,body); continue; }
   if(s.startsWith('|')){ const R=[]; for(;i<L.length&&L[i].trim().startsWith('|');i++) R.push(L[i].trim().replace(/^\||\|$/g,'').split('|').map(c=>c.trim())); i--;
    const row=(r,t)=>{const y=r[0].startsWith('~ ');return `<tr${y?' class="extra"':''}>${r.map((c,j)=>`<${t}>${inline(j||!y?c:c.slice(2))}</${t}>`).join('')}</tr>`;};
-   out+=`<div class="scroll"><table class="stack"><thead>${row(R[0],'th')}</thead><tbody>${R.slice(1).map(r=>row(r,'td')).join('')}</tbody></table></div>`; continue; }
+   out+=`<div class="scroll"><table${R[0].length>2?' class="stack"':''}><thead>${row(R[0],'th')}</thead><tbody>${R.slice(1).map(r=>row(r,'td')).join('')}</tbody></table></div>`; continue; }
   out+=`<p${x}>${inline(s)}</p>`;
  }
  close(); return out;

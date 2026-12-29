@@ -21,20 +21,20 @@ The hydroxide dissolves to give an **alkaline** solution (it contains OH^- ions)
 !!! How to answer: “Give two observations when lithium is added to water”
 Choose from: **fizzing or bubbles**, **moves** across the surface, **floats**, **gets smaller or disappears**.
 **What loses marks:**
-- Things you cannot see: “lithium hydroxide forms”, “hydrogen is made”.
-- Observations that belong to other metals. Lithium does **not** melt into a ball or catch fire.
-- Anything the question has already told you.
-- Extra guesses. A wrong one cancels a right one.
+- Giving things you cannot see, such as “lithium hydroxide forms” or “hydrogen is made”.
+- Giving observations that belong to other metals. Lithium does **not** melt into a ball or catch fire.
+- Repeating something the question has already told you.
+- Adding extra guesses. A wrong answer can cancel a right one.
 @src m1c23 m1c24 r1c25 r1c23 r1cr24 r2cr25
 !!!
 !!! How to answer: “What colour is the indicator, and why?”
-Universal indicator turns **blue or purple**, phenolphthalein turns **pink** and methyl orange turns **yellow**. The reason is that the solution contains **OH^- ions** (it is **alkaline**). If asked for the ion, give OH^-, not Li^+.
+Universal indicator turns **blue or purple**, phenolphthalein turns **pink** and methyl orange turns **yellow**. The reason is that the solution contains **OH^- ions** (it is **alkaline**). If you are asked which ion causes the colour, give OH^-, not Li^+.
 @src m1c24 m1c23 r1c25
 !!!
 
 ## predict | Predicting others | 2.3
 # Predicting rubidium, caesium and francium
-Carry the trends on down the group:
+The other metals in Group 1 follow the same trends, so you can predict how they behave:
 | Going down | Trend |
 | Reactivity | Increases |
 | Melting and boiling point | Decreases |
@@ -50,8 +50,8 @@ M. Potassium has **more shells** (its atom is **larger**), so the outer electron
 M. so there is **weaker attraction** between the nucleus and the outer electron
 M. so the outer electron is **lost more easily**.
 **What loses marks:**
-- “More **outer** shells”. An atom has only one outer shell.
-- “Electron**s** are lost”. It is one electron.
+- Writing “more **outer** shells”. An atom has only one outer shell. Write “more shells”.
+- Writing “electron**s** are lost”. Each atom loses only one electron.
 - Not **naming** the two metals, or not comparing them.
 @src r2c24 r2cr23 r2cr25
 !!!

@@ -20,7 +20,7 @@ H-C-C-C-C-H
   | | | |
   H H H H
 >>
-In a displayed formula, count your bonds: **carbon always has 4**, oxygen 2, hydrogen 1. Show every bond, including the **O–H** bond in alcohols and acids.
+To check a displayed formula, count the bonds on each atom. **Carbon always has 4**, oxygen has 2 and hydrogen has 1. Show every bond, including the **O–H** bond in alcohols and acids.
 @src r2c24 r2c23
 
 ## series | Homologous series | 4.3
@@ -60,7 +60,7 @@ H-C---C---C-H
 2. Take one carbon off the end and attach it to a middle carbon.
 3. For alkenes, also move the **double bond** to a different place.
 4. Check that each carbon has four bonds, and that you have the right number of hydrogens.
-**Beware of false isomers.** Bending the chain, or numbering from the other end, gives the same molecule.
+**Check that your isomers are really different.** If you only bend the chain, or draw it the other way round, it is still the same molecule.
 The alkenes with the formula C_4H_8:
 @mol but-1-ene;but-2-ene <<
 H H H H
@@ -103,7 +103,7 @@ The carbon in –COOH counts as part of the chain, so CH_3COOH is **eth**anoic a
 | Substitution | One atom is **swapped** for another | CH_4 + Br_2 → CH_3Br + HBr |
 | Addition | Two molecules join to make **one product** | C_2H_4 + Br_2 → C_2H_4Br_2 |
 | Combustion | Burns in oxygen | CH_4 + 2O_2 → CO_2 + 2H_2O |
-Quick test: **two** products from a halogen means substitution. **One** product means addition.
+To tell them apart when a halogen reacts, count the products. **Two** products means substitution. **One** product means addition.
 `,recap:`
 # Definitions
 - Hydrocarbon: contains [[hydrogen and carbon only]].

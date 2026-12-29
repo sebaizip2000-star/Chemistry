@@ -28,7 +28,7 @@ H-C-C-C-C-O-H
   | | | |
   H H H H
 >>
-The **-1-** shows that the –OH is on the end carbon. Draw the **O–H bond**. Writing –OH as a lump in a displayed formula loses a mark.
+The **-1-** shows that the –OH is on the end carbon. In a displayed formula, always draw the **O–H bond**. If you write “OH” without the bond, you lose a mark.
 ~ General formula: C_{n}H_{2n+1}OH.
 @src r2c24 r2c23
 
@@ -42,7 +42,7 @@ C_2H_5OH + 3O_2 → 2CO_2 + 3H_2O
 Microbial oxidation is why wine left open turns sour. Ethanoic acid is the acid in vinegar.
 With potassium dichromate(VI), the colour changes from **orange to green**.
 ~ CH_3CH_2OH + 2[O] → CH_3COOH + H_2O, where [O] is oxygen from the oxidising agent.
-Watch the oxygen when balancing combustion: ethanol already contains one O atom.
+When you balance the combustion equation, remember that ethanol already contains one oxygen atom.
 @src r2c25
 
 ## make | Making ethanol | 4.32C
@@ -73,7 +73,7 @@ M. to **ethanoic acid**.
 !!! How to answer: “Explain why a temperature of about 30 °C is used”
 M. **Too low:** the reaction is **too slow** (the enzymes have little energy)
 M. **Too high:** the enzymes are **denatured**, so the reaction stops.
-**Denatured**, not “killed”. Enzymes are not alive.
+Write **denatured**, not “killed”, because enzymes are not alive.
 @src r2c23 r2cr23 r2c25n
 !!!
 `,recap:`

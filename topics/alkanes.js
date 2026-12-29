@@ -47,7 +47,7 @@ H-C-C-C-C-C-H
 | Propane | C_3H_8 | CH_3CH_2CH_3 |
 | Butane | C_4H_{10} | CH_3CH_2CH_2CH_3 |
 | Pentane | C_5H_{12} | CH_3CH_2CH_2CH_2CH_3 |
-You need to be able to draw branched isomers too, but only to **name** the unbranched ones. Butane has one branched isomer, CH_3CH(CH_3)CH_3. Pentane has two:
+You need to be able to draw the branched isomers too, but you only have to **name** the unbranched ones. Butane has one branched isomer, CH_3CH(CH_3)CH_3. Pentane has two:
 - CH_3CH(CH_3)CH_2CH_3
 - C(CH_3)_4
 ~ Their names are methylpropane, 2-methylbutane and 2,2-dimethylpropane.
@@ -70,7 +70,7 @@ H-C-Z
 !!! What loses marks
 - Leaving out the condition: **ultraviolet radiation**.
 - Writing **H_2** as the second product. It is always the **hydrogen halide**.
-- Calling it addition. Alkanes have no double bond to add across.
+- Calling it addition. Alkanes have no double bond, so nothing can be added.
 !!!
 `,recap:`
 # Alkanes

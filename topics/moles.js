@@ -7,10 +7,10 @@ topic('moles',{lead:'Every calculation in the course starts here. Learn the few 
 4. Add **state symbols** if asked: (s) solid, (l) liquid, (g) gas, (aq) dissolved in water.
 **Example:** magnesium reacts with dilute hydrochloric acid.
 Mg(s) + **2**HCl(aq) → MgCl_2(aq) + H_2(g)
-Elements that exist as pairs: H_2, N_2, O_2, F_2, Cl_2, Br_2, I_2.
+Seven elements exist as molecules of two atoms, so always write them like this: H_2, N_2, O_2, F_2, Cl_2, Br_2, I_2.
 !!! What loses marks
 - Solutions are **(aq)**, not (l). Water itself is **(l)**, not (aq).
-- Small numbers and capitals matter: CO_2, not Co_2 or CO2 written with a big 2.
+- Getting small numbers and capitals wrong. Carbon dioxide is CO_2, not Co_2, and not CO2 with a full-sized 2.
 - Untidy crossings-out. If the examiner cannot tell which number you mean, it scores nothing.
 @src r1c23 r1c25 r2cr25
 !!!
@@ -25,7 +25,7 @@ Use relative atomic **masses** from the Periodic Table, not atomic numbers. Mult
 
 ## moles | The mole | 1.27, 1.28
 # The mole
-The **mole** (mol) is the unit for the **amount of substance**. One mole of any substance has a mass in grams equal to its A_{r} or M_{r}.
+The **mole** (mol) is the unit for the **amount of substance**. One mole of any substance has a mass in grams equal to its A_{r} or M_{r}. For example, water has M_{r} = 18, so one mole of water has a mass of 18 g.
 **amount in mol = mass in g ÷ M_{r}**
 | To find | Use | Example with CaCO_3, M_{r} = 100 |
 | Moles | mass ÷ M_{r} | 5.0 g is 5.0 ÷ 100 = 0.050 mol |
@@ -44,12 +44,15 @@ Every one of these questions has the same three steps:
 2. Ratio 1 : 1, so 0.050 mol of CO_2
 3. 0.050 × 44 = **2.2 g**
 ### Which reactant is in excess?
-Work out the moles of both, then use the ratio to see how much you need. The one with more than you need is **in excess**. The other one runs out and decides how much product forms.
-**Example:** 1.3 g of zinc (A_{r} = 65) is added to acid containing 0.010 mol of HCl. Zn + 2HCl → ZnCl_2 + H_2. Moles of Zn = 0.020. 0.010 mol of HCl needs only 0.0050 mol of Zn, so **zinc is in excess**.
+Work out the moles of both, then use the ratio to see how much of each you need. If you have more of a reactant than you need, it is **in excess**. The other reactant runs out first, so it decides how much product forms.
+**Example:** 1.3 g of zinc (A_{r} = 65) is added to acid containing 0.010 mol of HCl. Zn + 2HCl → ZnCl_2 + H_2.
+1. Moles of Zn = 1.3 ÷ 65 = 0.020.
+2. The ratio of Zn to HCl is 1 : 2, so 0.010 mol of HCl reacts with only 0.0050 mol of Zn.
+3. There is more zinc than that, so **zinc is in excess**.
 !!! Where the marks go
-- The **ratio** is the step most people forget. Multiply or divide by it, but only once.
+- Most people forget the **ratio** step. Use the ratio once, straight after you find the moles.
 - Keep unrounded numbers in your calculator until the end.
-- **Show all working.** In “show that” questions a correct final answer without the steps loses marks. In others, correct steps earn marks even when the answer is wrong.
+- **Show all working.** In a “show that” question, you lose marks if you give the final answer without the steps. In other questions, correct steps earn marks even when the final answer is wrong.
 @src r1c23 r1c25 r2cr24 r2c24 r2cr23
 !!!
 
@@ -65,13 +68,13 @@ The yield is less than 100% when the reaction is not complete, when product is l
 # Empirical and molecular formulae
 - **Empirical formula:** the **simplest whole number ratio** of atoms of each element in a compound.
 - **Molecular formula:** the **actual number** of atoms of each element in a molecule.
-**Method:** write the mass or percentage, divide by A_{r}, then divide by the smallest.
+**Method:** write down the mass or percentage of each element. Divide each one by its A_{r}. Then divide all the answers by the smallest one.
 | | C | H | O |
 | Mass or % | 40.0 | 6.7 | 53.3 |
 | ÷ A_{r} | 3.33 | 6.7 | 3.33 |
 | ÷ smallest | 1 | 2 | 1 |
 Empirical formula: **CH_2O**.
-**To get the molecular formula:** divide the M_{r} by the mass of the empirical formula. If M_{r} = 180, then 180 ÷ 30 = 6, so the molecular formula is C_6H_{12}O_6.
+**To get the molecular formula:** divide the M_{r} by the mass of the empirical formula. CH_2O has a mass of 12 + 2 + 16 = 30. If M_{r} is 180, then 180 ÷ 30 = 6. Multiply everything in CH_2O by 6 to get C_6H_{12}O_6.
 If you get a ratio such as 1 : 1.5, double it to 2 : 3. For 1 : 1.33, multiply by 3 to get 3 : 4. Do not round these to whole numbers.
 !!! What loses marks
 Dividing by atomic numbers, dividing upside down (A_{r} ÷ mass), or rounding too early.
@@ -95,9 +98,9 @@ Hydrogen (or methane) is passed over the hot oxide and removes the oxygen: CuO +
 - Keep the hydrogen flowing while it **cools**, so that oxygen does not get back in and react with the hot copper.
 - Heat to constant mass. Mass of oxygen = mass of oxide − mass of copper.
 ### Water
-Pass dry hydrogen over hot copper(II) oxide of known mass. Collect and weigh the water formed. The oxide's loss in mass gives the oxygen, and the rest of the water's mass is hydrogen. This gives H_2O.
+Pass dry hydrogen over a known mass of hot copper(II) oxide, then collect and weigh the water that forms. The mass lost by the copper(II) oxide is the mass of **oxygen** in the water. The rest of the water's mass is **hydrogen**. Turning both into moles gives a ratio of 2 : 1, so the formula is H_2O.
 ### Hydrated salts and water of crystallisation
-Heat a known mass of the hydrated salt until the mass is constant, then weigh the anhydrous salt.
+**Hydrated** crystals have water built into them, called **water of crystallisation**. Heating drives the water off and leaves the **anhydrous** salt. Weigh the salt before, and again when its mass is constant after heating.
 **Example:** 3.22 g of Na_2SO_4·xH_2O leaves 1.42 g of Na_2SO_4.
 | | Na_2SO_4 | H_2O |
 | Mass in g | 1.42 | 3.22 − 1.42 = 1.80 |
@@ -113,7 +116,7 @@ Heat it again, reweigh, and repeat until the **mass is constant**.
 # Concentration of solutions
 **concentration in mol/dm³ = moles ÷ volume in dm³**
 **moles = concentration × volume in dm³**
-Convert first: **1 dm³ = 1000 cm³**, so divide cm³ by **1000**.
+Volumes are usually given in cm³, so convert them first. **1 dm³ = 1000 cm³**, so divide by **1000**.
 **Example:** moles in 25.0 cm³ of 0.200 mol/dm³ sodium hydroxide = 0.200 × 25.0 ÷ 1000 = **0.00500 mol**
 ### Titration calculation
 25.0 cm³ of 0.200 mol/dm³ NaOH is neutralised by 20.0 cm³ of sulfuric acid. Find the concentration of the acid.
@@ -123,7 +126,9 @@ Convert first: **1 dm³ = 1000 cm³**, so divide cm³ by **1000**.
 3. Concentration = 0.00250 ÷ 0.0200 = **0.125 mol/dm³**
 To change mol/dm³ into g/dm³, multiply by M_{r}.
 !!! What loses marks
-Dividing by 100 and not 1000, or missing the 2 : 1 ratio. Avoid the shortcut c_1v_1 = c_2v_2. It only works for a 1 : 1 ratio.
+- Dividing by 100 and not 1000.
+- Forgetting the 2 : 1 ratio.
+- Using the shortcut c_1v_1 = c_2v_2. It only works when the ratio is 1 : 1.
 @src r2c23 r2cr23 r2c25
 !!!
 

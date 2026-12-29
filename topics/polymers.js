@@ -70,8 +70,8 @@ Take away the brackets, the n and the outer bonds, then put the **double bond** 
 !!! What loses marks
 - Leaving a **double bond** in the repeat unit.
 - Missing the **extension bonds** on either side, or not taking them through the brackets.
-- In propene, stretching the CH_3 along the chain. Only the **two C=C carbons** form the chain; CH_3 hangs off it.
-- Forgetting **n**, when the whole polymer is asked for.
+- Drawing the CH_3 of propene as part of the chain. Only the **two C=C carbons** form the chain, and the CH_3 hangs off one of them.
+- Forgetting the **n** when you are asked to draw the polymer.
 @src r1c25 r1cr23 m1c23
 !!!
 
@@ -82,7 +82,7 @@ Addition polymers are **inert** (unreactive) because of their strong C–C bonds
 | **Landfill** | They **do not biodegrade**, so they stay for hundreds of years and **use up land** |
 | **Burning** | Releases **toxic gases**, and carbon dioxide, a greenhouse gas |
 ~ Burning PVC gives off hydrogen chloride. Recycling avoids both problems, but the plastics must be sorted first.
-Link the reason to the problem: “they are **inert**, so microbes cannot break them down, so landfill sites fill up”.
+In your answer, link the reason to the problem: “They are **inert**, so microbes cannot break them down. This means landfill sites fill up.”
 @src r1c25 m1c24
 
 ## condensation | Condensation polymers | 4.48C, 4.49C
@@ -131,7 +131,7 @@ Each monomer reacts at both ends, so **two** water molecules are lost for each r
 | | Addition | Condensation |
 | Monomers | Usually one, with C=C | Two, with a reactive group at each end |
 | Products | **Polymer only** | **Polymer and water** |
-The mark for “condensation” comes from saying that a **small molecule such as water** also forms.
+To explain why a reaction is condensation, say that a **small molecule such as water** also forms.
 @src r2c25n
 !!!
 
