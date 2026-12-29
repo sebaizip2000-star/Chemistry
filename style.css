@@ -92,6 +92,11 @@ figure.wide svg{width:100%;max-width:720px;height:auto;display:block}svg text{fi
 .mode{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin-bottom:18px}.mode .pick{margin:0;gap:0}.mode .pick button:first-child{border-radius:8px 0 0 8px}.mode .pick button:last-child{border-radius:0 8px 8px 0;margin-left:-1.5px}.mode p{margin:0;font-size:15px;color:var(--soft)}
 #modesay,#hint{font-size:15px;color:var(--soft);margin:0 0 14px}#hint{margin:22px 0 0}
 .ess .extra{display:none!important}
+/* "How to answer": section titles and advice boxes only */
+.ans>.noexam,.ans>section:not(#e-check)>:not(.exam,h2,.pts){display:none!important}.ans>section{padding-block:4px 10px}.ans>section+section{border-top:0;padding-top:4px}
+.tbar .views{align-self:center}div.views{display:flex;border:1.5px solid #ffffff80;border-radius:8px;overflow:hidden}.tbar div.views button{min-height:36px;padding:4px 13px;font-size:15px;border-radius:0}.tbar div.views button+button{border-left:1.5px solid #ffffff80}.tbar div.views [aria-pressed=true]{background:light-dark(#fbf8ef,#fff);color:light-dark(var(--blue),#14202a)}
+select.views{display:none;font:inherit;font-size:15px;font-weight:600;color:inherit;background:var(--blue);border:1.5px solid #ffffff80;border-radius:8px;min-height:38px;padding:2px 6px;max-width:150px}
+@media(max-width:760px){div.views{display:none}select.views{display:block}}
 .body:not(.ess) .extra:not(tr):not(:where(.exam .extra)){position:relative}.body:not(.ess) p.extra::before,.body:not(.ess) li.extra::before,.body:not(.ess) div.extra::before,.body:not(.ess) h3.extra::before,.body:not(.ess) tr.extra td:first-child::after{content:"Extra";display:inline-block;font-size:13px;font-weight:700;line-height:1.4;color:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin-right:8px}tr.extra td:first-child::after{margin-left:8px}
 /* recap */
 .recap{columns:2 400px;column-gap:44px;padding-top:20px}.recap section{break-inside:avoid;padding-bottom:18px}.recap h2{font-size:21px;margin:0 0 6px}

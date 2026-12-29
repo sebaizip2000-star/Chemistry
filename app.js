@@ -60,19 +60,38 @@ let jump='';
 document.addEventListener('click',e=>{const a=e.target.closest('[data-to]');if(a)jump=a.dataset.to;});
 const smooth=calm?'auto':'smooth', bar=()=>$('.tbar')?.offsetHeight||0;
 // Everything you may want part-way down a page sits in this bar, which stays at the top of the screen.
-const ess=()=>`<button id="ess" class="switch" role="switch" aria-checked="${!!data.prefs.essentials}"><span>Essentials<span class="lg"> only</span></span><i></i></button>`;
-function essentials(body){
- const set=()=>{const e=!!data.prefs.essentials;body.classList.toggle('ess',e);$('#ess').setAttribute('aria-checked',e);const m=$('#modesay');if(m)m.textContent=e?'Showing only what the specification or a mark scheme needs.':'Anything marked “Extra” goes beyond the specification.';};
+const VIEWS=[['full','Full notes','Anything marked “Extra” goes beyond the specification.'],['ess','Essentials only','Showing only what the specification or a mark scheme needs.'],['ans','How to answer','Showing only the exam advice boxes. Switch back to see the notes around them.']];
+const view=()=>data.prefs.view||(data.prefs.essentials?'ess':'full'); // prefs.essentials is the older setting
+// Buttons where there is room, a menu on phones.
+const views=()=>`<div class="views" id="views" role="group" aria-label="What to show">${VIEWS.map(([k,t])=>`<button data-k="${k}">${t}</button>`).join('')}</div><select class="views" id="viewm" aria-label="What to show">${VIEWS.map(([k,t])=>`<option value="${k}">${t}</option>`).join('')}</select>`;
+function viewer(body){
+ $$('section',body).forEach(x=>{if(!$('.exam',x)&&x.id!=='e-check')x.classList.add('noexam');});
+ const set=()=>{const v=view();VIEWS.forEach(([k])=>body.classList.toggle(k,k===v));$$('#views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===v));$('#viewm').value=v;$('#modesay').textContent=VIEWS.find(x=>x[0]===v)[2];$$('.toc button').forEach(b=>{b.hidden=v==='ans'&&document.getElementById(b.dataset.s).classList.contains('noexam');});};
+ const under=()=>{const t=$('.toc');return bar()+(getComputedStyle(t).flexDirection==='row'?t.offsetHeight:0);}, y=x=>x.getBoundingClientRect().top, shown=x=>x.getClientRects().length>0;
  // Hold on to the first thing on screen that both views show, so switching never moves your place.
- $('#ess').onclick=()=>{const t=$('.toc'),top=bar()+(getComputedStyle(t).flexDirection==='row'?t.offsetHeight:0),all=$$('section>*,li,tr,.exam>*',body).filter(x=>!x.closest('.extra')&&x.getClientRects().length),keep=all.find(x=>x.getBoundingClientRect().top>=top)||all.at(-1),y=keep?.getBoundingClientRect().top;save('prefs',{essentials:!data.prefs.essentials});set();if(keep&&scrollY>0)scrollBy(0,keep.getBoundingClientRect().top-y);};
- set();
+ const first=(sel,edge)=>{const all=$$(sel,body).filter(x=>shown(x)&&!x.closest('.extra'));return all.find(x=>y(x)>=edge)||all.at(-1);};
+ const reading=edge=>{const all=$$('.exam',body);return all.find(x=>x.getBoundingClientRect().bottom>edge+40)||all.at(-1);}; // the advice box being read
+ const lines='section>*,li,tr,.exam>*'; let left=null; // left: where the reader was before opening "How to answer"
+ const go=v=>{
+  const old=view(); if(v===old) return;
+  const edge=under(), away=scrollY>$('.band').offsetTop+$('.band').offsetHeight-20; let keep, at;
+  if(v==='ans'){ const line=first(lines,edge); left={line,at:y(line),here:0,away}; keep=reading(edge); at=y(keep)>innerHeight*.6?edge+60:Math.max(y(keep),edge+12); }
+  else if(old==='ans'&&left&&Math.abs(scrollY-left.here)<60){ keep=left.line; at=left.at; }
+  else { keep=old==='ans'?reading(edge):first(lines,edge); at=y(keep); }
+  const move=old==='ans'&&left&&Math.abs(scrollY-left.here)<60?left.away:away;
+  save('prefs',{view:v,essentials:v==='ess'}); set();
+  if(move) scrollBy(0,y(keep)-at);
+  if(v==='ans') left.here=scrollY;
+  spy?.();
+ };
+ $('#views').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.k);}; $('#viewm').onchange=e=>go(e.target.value); set();
 }
 // Contents list: jumps to a section, and marks the one you are reading.
 let spy=null;
 function toc(nav){
  const bs=$$('button',nav), at=b=>document.getElementById(b.dataset.s);
  nav.onclick=e=>{const b=e.target.closest('button');if(b)at(b)?.scrollIntoView({behavior:smooth});};
- let was=null; spy=()=>{const y=bar()+(getComputedStyle(nav).flexDirection==='row'?nav.offsetHeight:0)+90;let on=bs[0];for(const b of bs)if((at(b)?.getBoundingClientRect().top??1e9)<y)on=b;if(on===was)return;was=on;bs.forEach(b=>b===on?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));if(nav.scrollWidth>nav.clientWidth)nav.scrollTo({left:on.offsetLeft-nav.offsetLeft-16,behavior:smooth});}; spy();
+ let was=null; spy=()=>{const y=bar()+(getComputedStyle(nav).flexDirection==='row'?nav.offsetHeight:0)+90;const vis=bs.filter(b=>!b.hidden);let on=vis[0];for(const b of vis)if((at(b)?.getBoundingClientRect().top??1e9)<y)on=b;if(on===was)return;was=on;bs.forEach(b=>b===on?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));if(nav.scrollWidth>nav.clientWidth)nav.scrollTo({left:on.offsetLeft-nav.offsetLeft-16,behavior:smooth});}; spy();
 }
 const lively=el=>{
  $$('.stack',el).forEach(t=>{const h=[...t.rows[0].cells].map(c=>c.textContent);$$('tbody tr',t).forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]));});
@@ -81,7 +100,7 @@ const lively=el=>{
  if($('#sim',el)) sim($('#sim',el)); if($('#builder',el)) builder($('#builder',el));
 };
 function topic(s,tab){
- const T=TOPICS[s.id], side={learn:ess(),recap:`<button id="hide" class="switch" role="switch" aria-checked="false"><span>Hide <span class="lg">key </span>words</span><i></i></button>`,test:`<div class="jumps"><button data-j="qzs">Quiz</button><button data-j="exs">Exam<span class="lg"> questions</span></button><button data-j="rts" class="lg">Ratings</button></div>`}[tab];
+ const T=TOPICS[s.id], side={learn:views(),recap:`<button id="hide" class="switch" role="switch" aria-checked="false"><span>Hide <span class="lg">key </span>words</span><i></i></button>`,test:`<div class="jumps"><button data-j="qzs">Quiz</button><button data-j="exs">Exam<span class="lg"> questions</span></button><button data-j="rts" class="lg">Ratings</button></div>`}[tab];
  app.innerHTML=`<div class="band topic"><div>${ART[s.sec.n]}<p class="crumb">${s.sec.n}. ${s.sec.name} · spec ${s.pts[0][0]} to ${s.pts.at(-1)[0]}${T.paper?' · '+T.paper:''}</p><h1>${s.name}</h1><p>${T.lead}</p></div></div><div class="tbar"><div><nav class="tabs" aria-label="${s.name}">${['learn','recap','test'].map(t=>`<a href="#${s.id}-${t}" ${t===tab?'aria-current="page"':''}>${t[0].toUpperCase()+t.slice(1)}</a>`).join('')}</nav>${side}</div></div><div class="wrap" id="tab"></div>`;
  ({learn,recap,test})[tab](s,T,$('#tab'));
 }
@@ -89,7 +108,8 @@ const mark=(s,tab,el,text,next)=>{ const d=()=>data[s.id]?.[tab]; el.innerHTML=`
 
 function learn(s,T,el){
  el.innerHTML=`<div class="learn"><nav class="toc" aria-label="On this page">${T.sections.map(x=>`<button data-s="s-${x.id}">${x.nav}</button>`).join('')}</nav><div class="body"><p id="modesay" role="status"></p>${T.sections.map(x=>`<section id="s-${x.id}"><p class="pts">Spec ${x.spec.join(', ')}</p>${f(x.html)}</section>`).join('')}<div class="bar" id="end"></div></div></div>`;
- essentials($('.body',el)); mark(s,'learn',$('#end'),'Mark as read','recap'); lively(el); toc($('.toc',el));
+ if(jump&&view()==='ans')save('prefs',{view:'full',essentials:false}); // a specification link opens the notes themselves
+ viewer($('.body',el)); mark(s,'learn',$('#end'),'Mark as read','recap'); lively(el); toc($('.toc',el));
  if(jump){const j=jump;jump='';setTimeout(()=>$('#s-'+j)?.scrollIntoView(),60);}
 }
 
@@ -103,12 +123,12 @@ function emergency(){
 function stop(x){
  const i=stops.indexOf(x), next=stops[i+1], prev=stops[i-1], parts=x.from.flatMap(([t,ids])=>ids.map(id=>({t,s:TOPICS[t].sections.find(y=>y.id===id)}))), many=x.from.length>1;
  const items=x.from.flatMap(([t,ids])=>{const sp=new Set(ids.flatMap(id=>TOPICS[t].sections.find(y=>y.id===id).spec));return TOPICS[t].quiz.map((q,n)=>[t,n,q[3]]).filter(q=>sp.has(q[2]));});
- app.innerHTML=`<div class="band topic"><div>${ART[sub(x.from[0][0]).sec.n]}<p class="crumb"><a href="#emergency">Emergency course</a> · stop ${i+1} of ${stops.length}</p><h1>${x.name}</h1><p>${x.why}</p></div></div><div class="tbar"><div><nav class="steps" aria-label="Stops">${prev?`<a href="#emergency-${prev.id}" aria-label="Previous stop: ${prev.name}">←</a>`:'<span></span>'}<span class="stopno"><span class="lg">Stop </span>${i+1} of ${stops.length}</span>${next?`<a href="#emergency-${next.id}" aria-label="Next stop: ${next.name}">→</a>`:''}</nav>${ess()}</div></div>
- <div class="wrap" id="tab"><div class="learn"><nav class="toc" aria-label="On this page"><button data-s="e-need">What to know first</button>${parts.map(p=>`<button data-s="e-${p.t}-${p.s.id}">${p.s.nav}</button>`).join('')}<button data-s="e-check">Quick check</button></nav><div class="body">
+ app.innerHTML=`<div class="band topic"><div>${ART[sub(x.from[0][0]).sec.n]}<p class="crumb"><a href="#emergency">Emergency course</a> · stop ${i+1} of ${stops.length}</p><h1>${x.name}</h1><p>${x.why}</p></div></div><div class="tbar"><div><nav class="steps" aria-label="Stops">${prev?`<a href="#emergency-${prev.id}" aria-label="Previous stop: ${prev.name}">←</a>`:'<span></span>'}<span class="stopno"><span class="lg">Stop </span>${i+1} of ${stops.length}</span>${next?`<a href="#emergency-${next.id}" aria-label="Next stop: ${next.name}">→</a>`:''}</nav>${views()}</div></div>
+ <div class="wrap" id="tab"><div class="learn"><nav class="toc" aria-label="On this page"><button data-s="e-need">What to know first</button>${parts.map(p=>`<button data-s="e-${p.t}-${p.s.id}">${p.s.nav}</button>`).join('')}<button data-s="e-check">Quick check</button></nav><div class="body"><p id="modesay" role="status"></p>
  <section id="e-need"><h2>What to know first</h2>${blocks(x.need)}<aside class="exam"><h4>Where the marks go</h4>${blocks(x.lose)}</aside></section>
  ${parts.map((p,n)=>`<section id="e-${p.t}-${p.s.id}"><p class="pts">${many?sub(p.t).name+' · ':''}Spec ${p.s.spec.join(', ')}</p>${f(p.s.html)}</section>`).join('')}
  <section id="e-check"><h2>Quick check</h2><div class="qz" id="qz"></div><div class="bar" id="end"></div></section></div></div></div>`;
- essentials($('.body')); lively($('#tab')); toc($('.toc'));
+ viewer($('.body')); lively($('#tab')); toc($('.toc'));
  quiz($('#qz'),items,{best:()=>eData(x.id).quiz,score:pc=>save('emergency',{[x.id]:{...eData(x.id),quiz:Math.max(eData(x.id).quiz??0,pc)}})});
  const end=()=>{const d=eData(x.id).done;$('#end').innerHTML=`<button id="edone" aria-pressed="${!!d}">${d?'Stop done':'Mark this stop as done'}</button>${next?`<a href="#emergency-${next.id}">Next stop: ${next.name}</a>`:'<a href="#emergency">Back to the emergency course</a>'}`;$('#edone').onclick=()=>{save('emergency',{[x.id]:{...eData(x.id),done:!d}});end();$('#edone').focus({preventScroll:true});};}; end();
 }
