@@ -80,3 +80,5 @@ const FIG={
 DIAGRAM.fig=a=>{const [n,...c]=a.split(' '),[w,h,l,b]=FIG[n];return `<figure class="wide">${svg(w,h,b,720,l).replace('viewBox="0 0 '+w,'viewBox="-45 0 '+(w+100))}${c.length?`<figcaption>${inline(c.join(' '))}</figcaption>`:''}</figure>`;};
 DIAGRAM.anim=a=>{const [n,...r]=a.split(' ');return `<div class="anim" data-anim="${n}" data-arg="${r.join(' ')}"></div>`;};
 }
+// @flow A > B > C : boxes joined by arrows
+DIAGRAM.flow=a=>`<p class="flow">${a.split('>').map(s=>`<span>${inline(s.trim())}</span>`).join('<i aria-hidden="true">→</i>')}</p>`;
